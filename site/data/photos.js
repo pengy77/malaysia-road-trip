@@ -1,5 +1,11 @@
 /* Photos, all openly licensed. Credits show on the To do page. */
 Object.assign(window.TRIP??={}, {photos:{
+"kkb-street":{title:"Lanterns over Kuala Kubu Bharu",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Kuala_Kubu_Bharu_6.jpg"},
+"kkb-mural":{title:"Mural lane, Kuala Kubu Bharu",by:"angys",lic:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kuala_Kubu_Bharu_mural_(220712)_01.jpg"},
+"kkb-temple":{title:"Rainbow steps, Ngok San Temple",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Ngok_San_Temple_1.jpg"},
+"kkb-dam":{title:"Sungai Selangor Dam",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Sungai_Selangor_Dam_2.jpg"},
+"kkb-kaya":{title:"Kaya puff",by:"凯乐",lic:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:%E5%8A%A0%E6%A4%B0%E8%A7%92%E6%88%96Kaya%E8%A7%92.jpg",like:1},
+"kkb-falls":{title:"Pertak waterfalls, near KKB",by:"Sheikh Izham from Malaysia",lic:"CC BY 2.0",page:"https://commons.wikimedia.org/wiki/File:Pertak_waterfalls_(26155255722).jpg",like:1},
 "thean-hou":{title:"Thean Hou Temple lanterns",by:"Conny Sandland",lic:"CC BY 2.0",page:"https://www.flickr.com/photos/35470197@N08/3921532719"},
 "dong-zen":{title:"Dong Zen Temple, Jenjarom",by:"Marufish from Alor Setar, Malaysia",lic:"CC BY-SA 2.0",page:"https://commons.wikimedia.org/wiki/File:Dong_Chan_Temple_(8362640099).jpg"},
 "kwai-chai-hong":{title:"Kwai Chai Hong",by:"Renek78",lic:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kwai_Chai_Hong,_Kuala_Lumpur_in_May_2020_02.jpg"},

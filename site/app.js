@@ -69,8 +69,9 @@ function planDays(plan,force={}){
     for(const date of D.stages[st].dates){
       const def=o.days[date],key=oid+'~'+date,mine=force.raw?null:S.days[key];
       const d=clone(mine||def);d.title=def.title;d.say=def.say;d.fest=def.fest;d.expect=def.expect;d.img=def.img;
-      if(patch[date]?.title)d.title=patch[date].title;if(patch[date]?.say)d.say=patch[date].say;
-      if(!mine&&patch[date]){const p=patch[date];if(p.start)d.start=p.start;if(p.drop)d.items=d.items.filter(i=>!p.drop.includes(i.p));if(p.set)d.items.forEach(i=>Object.assign(i,p.set[i.p]));if(p.add)d.items.unshift(...clone(p.add))}
+      const p=patch[date]?.only&&!patch[date].only.includes(oid)?null:patch[date]; // 'only' limits a patch to some options
+      if(p?.title)d.title=p.title;if(p?.say)d.say=p.say;
+      if(!mine&&p){if(p.start)d.start=p.start;if(p.drop)d.items=d.items.filter(i=>!p.drop.includes(i.p));if(p.set)d.items.forEach(i=>Object.assign(i,p.set[i.p]));if(p.add)d.items.unshift(...clone(p.add))}
       out.push({date,st,oid,key,edited:!!mine,from:prev,base:def.base||null,...d});
       if(def.base)prev=def.base;
     }
@@ -216,7 +217,7 @@ function stays(){
   <div class="dh"><h2>${esc(D.bases[b].name)}</h2><span class="mute">${n.length?`${n.length} night${n.length>1?'s':''} from ${nice(n[0].date)}`:'Not in your current route'}</span>${n.length?`<button class="btn" data-booked="${b}" aria-pressed="${!!S.booked[UI.plan+'~'+b]}">${S.booked[UI.plan+'~'+b]?'✓ Booked':'Mark as booked'}</button>`:''}</div>
   ${D.bases[b].stay?`<p class="say">${esc(D.bases[b].stay)}</p>`:''}
   <div class="hs"><div class="hrow hh"><span></span><span></span><span>Guests say</span><span>For four, a night</span><span></span></div>${L.map(h=>`<div class="hrow${h===sel?' on':''}"><input type="radio" name="h" id="h-${h.id}" data-h="${h.id}" ${h===sel?'checked':''}><label for="h-${h.id}"><h3>${esc(h.name)}${h===L[0]?' <span class="chip g">Our pick</span>':''}</h3><span>${esc(h.why)}</span><br><span class="mute">${esc(h.watch)}</span></label>
-  <span><b title="${esc(h.rating)}">${h.score.toFixed(1)}</b> <span class="mute">${esc(h.area)}</span></span><span>${h.rm?`<i class="bar" style="width:${(h.rm[0]+h.rm[1])/2/top*100}%"></i><b title="${esc(h.price)}">${rm(...h.rm)}</b>`:`<b>${esc(h.price)}</b>`}<br><span class="mute">${esc(h.setup)}${/breakfast in/.test(h.price)?', breakfast in':''}. ${esc(h.parking||'')}</span></span><a href="${link(h)}" target="_blank" rel="noopener">Check price</a></div>`).join('')}</div>`;
+  <span><b title="${esc(h.rating)}">${h.score.toFixed(1)}</b> <span class="mute">${esc(h.area)}</span></span><span>${h.rm?`<i class="bar" style="width:${(h.rm[0]+h.rm[1])/2/top*100}%"></i><b title="${esc(h.price)}">${rm(...h.rm)}</b>`:`<b>${esc(h.price)}</b>`}<br><span class="mute">${esc(h.setup)}${/breakfast in/.test(h.price)?', breakfast in':''}. ${esc(h.parking||'')}</span></span><a href="${esc(h.url||link(h))}" target="_blank" rel="noopener">Check price</a></div>`).join('')}</div>`;
 }
 
 /* ---------- car, prep ---------- */

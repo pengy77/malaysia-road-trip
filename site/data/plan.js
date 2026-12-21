@@ -25,7 +25,7 @@ const lgk9={title:'Cable car, then a sunset cruise',say:'Tuesday is the safe Sky
   {p:'lgk-sunset-cruise',at:'15:30',m:265,note:'Buffet dinner on a catamaran, back at the pier by 8pm. Confirm it sails in Ramadan. If not, sunset and dinner at Cenang.'}]};
 const lgk10={title:'Mangrove boat and beach time',img:'kilim',base:'langkawi',start:'08:50',items:[
   {p:'lgk-kilim',at:'09:30',m:180,note:'Private boat for four: gorges, bat cave, open sea.'},
-  {p:'lgk-wonderland',m:75},
+  {p:'lgk-cenang',m:75,name:'Lunch on the Cenang strip',s:'Lunch'},
   {p:'@base',m:215},
   {p:'lgk-tengah',at:'18:10',m:80,name:'Sunset on Pantai Tengah'},
   {p:'lgk-cenang',m:75,name:'Dinner on the Cenang strip',s:'Dinner',note:'Tourist restaurants here serve through Ramadan.'}]};
@@ -49,7 +49,7 @@ const pg8={title:'Lake walk, then Penang the back way',say:'Cross by the second 
 const pg9={title:'Butterflies, goats, temple lights',say:'Year of the Goat, so you go and feed some.',img:'kek-lok-si',base:'penang',fest:1,start:'08:50',items:[
   {p:'entopia',m:120},
   {p:'saanen-goat-farm',at:'11:40',m:60,note:'Milking is around noon. Phone the day before.'},
-  {p:'kim-laksa',m:50},
+  {p:'balik-pulau-food-court',m:50},
   {p:'@base',m:270,name:'Pool and early dinner at the hotel',s:'Pool and dinner|Pool'},
   {p:'kek-lok-si-lights',at:'19:15',m:90,fest:1,note:'Lights from 7.30pm. Come over the hill from Balik Pulau and leave by 8.45pm.'}],
   expect:[['Best view','The upper car park and Air Itam below. The halls shut about 5.30pm.'],['Crowds','Tuesday is calmer than Monday’s holiday.'],['Walking','Slopes and steps. Grab can drop parents at the top.']]};
@@ -75,7 +75,7 @@ const cam11={title:'Tea terraces, a hike and scones',img:'cameron-tea',base:'cam
   {p:'sam-poh-temple',m:35},
   {p:'@base',m:85,name:'Lunch and a rest in Tanah Rata',s:'Lunch'},
   {p:'lakehouse-tea',at:'14:30',m:90},
-  {p:'golden-hills-night-market',at:'16:45',m:60,opt:1,note:'Opens Friday and Saturday, and most days in school holidays.'},
+  {p:'cameron-centrum-market',at:'16:45',m:60,opt:1},
   {p:'mayflower-steamboat',at:'18:15',m:80}]};
 const E11={title:'North coast loop',say:'If Tuesday was too windy, take the cable car today instead.',img:'tanjung-rhu',base:'langkawi',start:'09:00',items:[
   {p:'lgk-temurun',m:40},{p:'lgk-blacksand',m:20},{p:'lgk-tanjung-rhu',m:130,name:'Picnic at Tanjung Rhu',s:'Beach picnic|Picnic',note:'Bring lunch: beach stalls likely shut by day in Ramadan.'},{p:'lgk-craft',m:50},{p:'@base',m:150},{p:'lgk-temoyong',at:'18:15',m:75}]};
@@ -84,7 +84,7 @@ const pgB10={title:'Turtle Beach, then midnight flames',img:'pantai-kerachut',ba
   {p:'@base',m:280,name:'Lunch and pool',s:'Lunch and pool|Pool'},
   {p:'balik-pulau-paddy',at:'17:00',m:35},
   {p:'gertak-sanggul',at:'18:45',m:45},
-  {p:'hai-boey-seafood',m:75},
+  {p:'khunthai-seafood',m:75},
   {p:'@base',m:60,name:'Parents turn in'},
   {p:'snake-temple-flames',at:'23:15',m:50,fest:1,opt:1,name:'You two: Snake Temple flames'}],
   expect:[['The ritual','One night a year, three bursts of flame tell the year’s fortune.'],['Timing','2026: 11.55pm, so bed at about 1am.']]};
@@ -95,6 +95,35 @@ const pen14={title:'Street fair, then fly home',say:'Miaohui opens at 4pm, so bo
   {p:'floating-mosque',m:20},{p:'penang-lunch',m:135},{p:'penang-miaohui-2027',at:'15:45',m:75,fest:1},{p:'pen-airport',m:135,by:'18:00',name:'Drop the car, flight at about 7.45pm'}],
   expect:[['The fair','17 stages across 26 clan houses and temples, 4 to 11pm in past years.'],['Roads','The heritage zone closes to cars. Park outside it.']]};
 
+/* Kuala Kubu Bharu for one night, then Muar. Works from Tambun or Cameron: both roads meet at Bidor. */
+const kkb12={title:'Fly over KKB, then a dam lake',say:'Morning is the dry half of the day here, so you fly before lunch.',img:'kkb-street',base:'kkb',fest:1,start:'08:00',items:[
+  {p:'pun-chun-bidor',m:35,name:'Duck noodle breakfast, Bidor',s:'Breakfast',note:'Phone first. If it is shut, eat at your hotel and drive straight through.'},
+  {p:'kkb-paragliding',m:100,opt:1,by:'11:45',note:'Book at least 3 days ahead: +60 19-219 1144. The landing field is beside a lake park, so anyone not flying can watch from there.'},
+  {p:'kkb-noodles',m:50,by:'13:40'},
+  {p:'kkb-town',m:35},
+  {p:'kkb-kaya-puffs',m:15},
+  {p:'kkb-rainbow-temple',m:25,by:'16:30'},
+  {p:'@base',m:35,note:'Check-in opens at 3pm at most stays here.'},
+  {p:'kkb-dam',m:45},
+  {p:'kkb-cascades',m:45,opt:1,note:'Skip it after rain.'},
+  {p:'kkb-98-seafood',at:'18:15',m:80,fest:1},
+  {p:'kkb-hot-spring',m:45,opt:1}],
+  expect:[['Everyone’s birthday','Day 7 counts as everybody’s birthday. Toss yee sang and eat noodles.'],['The town','Quiet shophouses under lanterns, with hills at the end of the street.'],['Waterfalls','Chiling, the famous one, opens on Saturday and Sunday only.']]};
+const kkb13={title:'Past KL at dawn, then Muar by teatime',say:'Be past KL by 8am. The big jam today is people driving back into it.',img:'muar-river',base:'muar',start:'06:30',items:[
+  {p:'rnr-dengkil',m:35,name:'Breakfast at Dengkil',s:'Breakfast',note:'By now you are south of KL.'},
+  {p:'tangkak-kuang-fei',m:50,name:'Lunch: Tangkak beef noodles'},
+  {p:'tangkak-fabric',m:45},
+  {p:'parit-jawa-jetty',m:55},
+  {p:'muar-sai-kee-434',m:30,by:'16:30'},
+  {p:'@base',m:35},
+  {p:'muar-river-cruise',m:45,by:'17:15',note:'Runs Friday to Sunday. The 5pm boat is about the last, and Ramadan may cut it. Ask your hotel.'},
+  {p:'muar-bazaar',m:45},
+  {p:'muar-dinner',at:'18:00',m:60,name:'Early dinner in the old town',note:'Hokkien families close early tonight to pray.'},
+  {p:'muar-tanjung-emas',at:'19:05',m:50},
+  {p:'muar-uptown',m:80,opt:1},
+  {p:'@base',m:45,name:'Parents turn in',s:'Hotel'},
+  {p:'muar-nan-hai',at:'22:45',m:45,opt:1}]};
+
 Object.assign(window.TRIP??={}, {
 bases:{
  jb:{img:'jb-city',name:'Johor Bahru',lat:1.4627,lng:103.7633,stay:'Stay by JB Sentral, park in the hotel, empty the car. Prices are CNY estimates from December rates.'},
@@ -104,6 +133,7 @@ bases:{
  tambun:{img:'tambun',name:'Tambun',lat:4.62474,lng:101.15456,stay:'Hot-spring suburb 15 minutes from Ipoh. Prices are CNY estimates.'},
  muar:{img:'muar-mosque',name:'Muar',lat:2.0475,lng:102.567,side:'l',fresh:true,stay:'Muo Boutique if it confirms two rooms with windows. Otherwise voco, on a refundable rate. Prices are CNY estimates.'},
  penang:{img:'batu-ferringhi',sea:true,name:'Teluk Bahang, Penang',short:'Teluk Bahang',lat:5.462,lng:100.2196,side:'l',stay:'The far corner of the island, about 45 minutes from George Town. Prices are CNY estimates.'},
+ kkb:{img:'kkb-street',name:'Kuala Kubu Bharu',short:'KKB',lat:3.5636,lng:101.6593,fresh:true,stay:'Live rates for 12 Feb, checked 21 Dec. Mostly whole houses, so tell the host what time you arrive.'},
  cameron:{img:'cameron-tea',hill:true,name:'Cameron Highlands',lat:4.4748,lng:101.3795,fresh:true,stay:'Tanah Rata or the golf course, south of the jams. Prices are CNY estimates.'},
  melaka:{img:'melaka-river',name:'Malacca',lat:2.2005,lng:102.2522,side:'l',stay:'Prices are CNY estimates from December rates.'}},
 stages:{
@@ -111,16 +141,16 @@ stages:{
  cny:{dates:['02-05','02-06'],opts:['c-kl','c-mlk'],score:1},
  coast:{dates:['02-07'],opts:['co-mirror','co-kk']},
  northA:{dates:['02-08','02-09','02-10','02-11'],opts:['a-ferry','a-fly','a-four']},
- southA:{dates:['02-12','02-13','02-14'],opts:['so-muar','so-mlk','so-four']},
+ southA:{dates:['02-12','02-13','02-14'],opts:['so-muar','so-kkb','so-mlk','so-four']},
  northB:{dates:['02-08','02-09','02-10','02-11'],opts:['b-cam','b-three','b-fin']},
- southB:{dates:['02-12','02-13','02-14'],opts:['so-muar','so-mlk','so-fin']}},
+ southB:{dates:['02-12','02-13','02-14'],opts:['so-muar','so-kkb','so-mlk','so-fin']}},
 plans:{
  A:{name:'Langkawi',stages:['start','cny','coast','northA','southA'],shots:['skybridge','kilim','cenang','tanjung-rhu']},
  B:{name:'Penang',stages:['start','cny','coast','northB','southB'],shots:['kek-lok-si','boh','entopia','batu-ferringhi']}},
 cnyScore:{cols:['Festive','Shops open','Easy traffic','New to you'],rows:[['KL and Klang Valley',5,5,3,4],['Malacca',4,3,4,2],['George Town',4,2,1,2],['Ipoh',2,1,2,2]]},
 
 options:{
-'s-night':{label:'Train, car tonight',head:'Cross to JB',img:'tebrau',why:'5 minutes by train while the causeway jams for up to 3 hours. With the car ready, you leave at 6.15am.',catch:'The rental desk closes at 11pm, so catch the 8pm or 9.15pm train.',
+'s-night':{label:'Train, car tonight',head:'Cross to JB',img:'tebrau',why:'5 minutes by train while the causeway jams for up to 3 hours. With the car ready, you leave at 6.30am.',catch:'The rental desk closes at 11pm, so catch the 8pm or 9.15pm train.',
  days:{'02-04':{title:'Train to JB, collect the car',say:'Eat before you leave home.',img:'tebrau',base:'jb',start:'18:30',items:[
   {p:'woodlands',m:55,by:'19:35'},{p:'jb-sentral',at:'20:05',m:60,name:'Collect the car',by:'22:15',note:'Wahdah’s shuttle picks you up at JB Sentral for a 5-minute ride to the car. Get the meeting point in writing.'},{p:'@base',m:20},{p:'jb-woon-kiang',m:45,opt:1}]}}},
 's-morning':{label:'Train, car on Friday',head:'Cross to JB',img:'tebrau',why:'Nothing breaks if you catch a late train, and you check the car in daylight.',catch:'You leave JB about 8am, into heavier traffic. Lunch is at a rest stop and the lantern lane goes.',
@@ -133,7 +163,7 @@ options:{
 
 'c-kl':{label:'Kuala Lumpur',head:'New Year in KL',img:'thean-hou',why:'Midnight temple countdown, roof lion dance, then a hillside of giant lanterns outside the city. Food stays open.',catch:'5 to 6.5 hours on the road on New Year’s Eve.',
  days:{
- '02-05':{title:'Reunion dinner in KL',img:'four-seasons-kl',base:'kl',fest:1,start:'06:15',items:[
+ '02-05':{title:'Reunion dinner in KL',img:'four-seasons-kl',base:'kl',fest:1,start:'06:30',items:[
   {p:'yong-peng-breakfast',m:40,note:'Hockchew town 7 minutes off the highway. If all is shut, Pagoh rest stop is 35 minutes on.'},
   {p:'rnr-ayer-keroh',m:10},
   {p:'rnr-seremban',m:15},
@@ -159,10 +189,12 @@ options:{
   {p:'jonker-walk-cny',at:'21:00',m:190,fest:1,note:'Parents see the lights and walk back by 10pm. The countdown is for you two.'}],
   expect:[['Lights','Over 2,000 lanterns along the street in 2026.'],['Crowds','Over 10,000 people were expected. Hold on to bags.'],['Midnight','Stage show, countdown, firecrackers.']]},
  '02-06':{title:'From Malacca to the lanterns',img:'dong-zen',base:'kl',fest:1,start:'09:30',items:[
-  {p:'cheng-hoon-teng',m:90,fest:1,name:'New Year prayers at Cheng Hoon Teng'},
-  {p:'dataran-pahlawan',at:'11:30',m:75},
-  {p:'mah-meri-carey-island',m:60,note:'Orang Asli mask carvers, 22 minutes from Dong Zen. WhatsApp first.'},
-  {p:'dong-zen-temple',at:'16:45',m:210,fest:1,note:'Early vegetarian dinner there. Lights from about 7.30pm. Leave by 8.30pm.'}],
+  {p:'cheng-hoon-teng',m:60,fest:1,name:'New Year prayers at Cheng Hoon Teng'},
+  {p:'dataran-pahlawan',at:'10:45',m:55,name:'Early lunch at Dataran Pahlawan'},
+  {p:'mah-meri-carey-island',m:50},
+  {p:'istana-bandar',m:35},
+  {p:'bukit-jugra',m:35},
+  {p:'dong-zen-temple',m:200,fest:1,note:'Early vegetarian dinner there. Lights from about 7.30pm. Leave by 8.30pm.'}],
   expect:[['Morning','Families in red, thick incense, quiet streets.'],['Evening','Giant lantern sets, flowers and a light fountain.'],['Say it','Gong xi fa cai, and an ang pow from married to unmarried.']]}}},
 
 'co-mirror':{label:'Sky Mirror coast',head:'Up the coast to Taiping',img:'sky-mirror',why:'The tide is right for the Sky Mirror on 7 Feb. Then small coast towns instead of the expressway.',catch:'Over 5 hours of driving, 3 hours with no toilet on the boat trip, and bare brown paddy in February.',
@@ -171,7 +203,7 @@ options:{
   {p:'sekinchan-lunch',m:60},
   {p:'teluk-intan-tower',m:25},
   {p:'@base',m:50},
-  {p:'larut-matang-food-court',m:60},
+  {p:'taiping-new-bee-guan',m:60},
   {p:'taiping-night-safari',m:80,at:'20:00',opt:1}]}}},
 'co-kk':{label:'Royal town and fireflies',head:'Expressway to Taiping',img:'ubudiah',why:'Golden mosque, river laksa and a firefly boat on the darkest night of the month. No mud, no tide, no booking.',catch:'As much driving as the coast, on the expressway with the holiday traffic.',
  days:{'02-07':{title:'Golden mosque, then fireflies',img:'ubudiah',base:'taiping',start:'07:30',items:[
@@ -216,7 +248,7 @@ options:{
  days:{'02-08':fly8,'02-09':lgk9,'02-10':lgk10,'02-11':E11}},
 
 'b-cam':{label:'Penang and Cameron',head:'Far-side Penang, then tea hills',img:'kek-lok-si',why:'Beach and temple lights first, then cool air midweek, when the hill roads are quietest.',catch:'Only two nights in Penang, and the Mossy Forest is likely still shut.',
- patch:{'02-12':{title:'Tea hills to the coast in three hops',say:'The longest drive of this plan.',start:'07:15',drop:['rnr-tapah','rnr-dengkil','muar-glutton-street','dataran-pahlawan'],add:[{p:'pun-chun-bidor',m:35,name:'Duck noodle breakfast, Bidor',s:'Breakfast'},{p:'rnr-dengkil',m:45,name:'Lunch at Dengkil rest stop',s:'Lunch',note:'Pack something too: fewer Malay stalls serve by day.'}]}},
+ patch:{'02-12':{only:['so-muar','so-mlk'],title:'Tea hills to the coast in three hops',say:'The longest drive of this plan.',start:'07:15',drop:['rnr-tapah','rnr-dengkil','muar-glutton-street','dataran-pahlawan'],add:[{p:'pun-chun-bidor',m:35,name:'Duck noodle breakfast, Bidor',s:'Breakfast'},{p:'rnr-dengkil',m:45,name:'Lunch at Dengkil rest stop',s:'Lunch',note:'Pack something too: fewer Malay stalls serve by day.'}]}},
  days:{'02-08':pg8,'02-09':pg9,'02-10':cam10,'02-11':cam11}},
 'b-three':{label:'3 nights Penang',head:'Three nights in far-side Penang',img:'pantai-kerachut',why:'One more beach day, and the Snake Temple flames on their one night of the year. No hill roads.',catch:'No tea hills, and warm evenings all week.',
  days:{'02-08':pg8,'02-09':pg9,'02-10':pgB10,
@@ -230,7 +262,7 @@ options:{
  '02-08':{title:'From rain trees to tea hills',img:'taiping-lake',base:'cameron',start:'07:20',items:[
   {p:'taiping-lake-gardens',m:60},{p:'sri-annapoorana',m:45},{p:'simpang-pulai',m:45,name:'Early lunch and fuel, Simpang Pulai'},{p:'cameron-valley-tea-house',m:60,name:'Tea above the terraces'},{p:'@base',m:180},{p:'mayflower-steamboat',at:'18:00',m:80}]},
  '02-09':{title:'BOH at opening time',say:'Tuesday is the first day BOH reopens after its Monday rest.',img:'boh',base:'cameron',start:'08:00',items:[
-  {p:'boh-sungei-palas',at:'08:30',m:80},{p:'coral-hill',m:120,name:'You two hike, parents pick strawberries',note:'Coral Hill needs a guide and dry weather. Big Red Strawberry Farm is 5 minutes away.'},{p:'@base',m:90,name:'Lunch and a rest in Tanah Rata',s:'Lunch'},{p:'lakehouse-tea',at:'14:30',m:90},{p:'golden-hills-night-market',at:'16:45',m:60,opt:1,note:'Opens Friday and Saturday, and most days in school holidays.'},{p:'tanah-rata-dinner',at:'18:15',m:75}]},
+  {p:'boh-sungei-palas',at:'08:30',m:80},{p:'coral-hill',m:120,name:'You two hike, parents pick strawberries',note:'Coral Hill needs a guide and dry weather. Big Red Strawberry Farm is 5 minutes away.'},{p:'@base',m:90,name:'Lunch and a rest in Tanah Rata',s:'Lunch'},{p:'lakehouse-tea',at:'14:30',m:90},{p:'cameron-centrum-market',at:'16:45',m:60,opt:1},{p:'tanah-rata-dinner',at:'18:15',m:75}]},
  '02-10':{title:'Down to the sea, midnight flames',img:'batu-ferringhi',base:'penang',fest:1,start:'07:30',items:[
   {p:'simpang-pulai',m:40,name:'Breakfast, Simpang Pulai'},{p:'design-village',m:60},{p:'@base',m:190},{p:'batu-ferringhi-beach',at:'17:45',m:75},{p:'penang-dinner',m:75},{p:'@base',m:60,name:'Parents turn in'},{p:'snake-temple-flames',at:'23:15',m:50,fest:1,opt:1,name:'You two: Snake Temple flames'}],
   expect:[['The ritual','One night a year, three bursts of flame tell the year’s fortune.'],['Timing','2026: 11.55pm, so bed at about 1am.']]},
@@ -238,17 +270,19 @@ options:{
 
 'so-muar':{label:'Muar, 2 nights',head:'Muar and home',img:'muar-mosque',why:'You cross KL early on Friday, before the big return. Then two calm nights and one check-in.',catch:'A 6.30am start on Friday, 7.15am from Cameron.',
  days:{'02-12':south12,'02-13':muar13,'02-14':back14}},
+'so-kkb':{label:'KKB, then Muar',head:'Kuala Kubu Bharu, Muar and home',img:'kkb-street',why:'A small town below the hills, with paragliding and a dam lake. It splits the longest drive, so Friday starts at 8am instead of 6.30am.',catch:'A 6.30am start on Saturday to beat the KL jam, and one more hotel move. Chiling waterfall is shut on Fridays.',
+ days:{'02-12':kkb12,'02-13':kkb13,'02-14':back14}},
 'so-mlk':{label:'Malacca and Muar',head:'Malacca, Muar and home',img:'melaka-river',why:'Jonker’s night market runs Friday to Sunday, and Muar is an hour away next day.',catch:'You know Malacca, and it means one more hotel move.',
  days:{'02-12':{title:'Past KL before the jam, night market in Malacca',say:'Leave in the dark. By lunch the long driving is over.',img:'melaka-river',base:'melaka',fest:1,start:'06:30',items:[
   {p:'rnr-tapah',m:15,note:'Toilets and coffee. Ask the hotel for boxed breakfasts.'},
   {p:'rnr-dengkil',m:35,name:'Second breakfast at Dengkil',s:'Breakfast',note:'By now you are south of KL.'},
   {p:'dataran-pahlawan',m:75,name:'Lunch at Dataran Pahlawan',note:'Large mall by the heritage zone.'},
-  {p:'@base',m:170},
-  {p:'melaka-klebang',m:70,name:'Coconut shakes at Klebang beach'},
+  {p:'melaka-klebang',m:90,by:'17:15',name:'Coconut shakes and a submarine at Klebang'},
+  {p:'@base',m:150},
   {p:'jonker-walk-cny',at:'19:00',m:150,fest:1,name:'Jonker night market',s:'Jonker night market|Jonker',note:'Fri to Sun evenings, with New Year stages.'}],
   expect:[['Everyone’s birthday','Day 7 counts as everybody’s birthday. Toss yee sang and eat noodles.'],['Jonker','Stalls, songs on stage and lanterns overhead.']]},
  '02-13':{title:'Down the coast to Muar',say:'Everyone else drives to KL. You go the other way.',img:'muar-river',base:'muar',start:'09:30',items:[
-  {p:'cheng-hoon-teng',m:45},{p:'melaka-portuguese',m:80,at:'11:30',name:'Seafood lunch, Portuguese Settlement'},{p:'@base',m:85},{p:'muar-sai-kee-434',m:30,by:'17:00'},{p:'muar-river-cruise',at:'16:45',m:45},{p:'muar-dinner',at:'18:00',m:60,name:'Early dinner in the old town',note:'Hokkien families close early tonight to pray.'},{p:'muar-tanjung-emas',at:'19:05',m:50},{p:'muar-nan-hai',at:'22:45',m:45,opt:1}]},
+  {p:'cheng-hoon-teng',m:45},{p:'melaka-straits-mosque',m:30},{p:'melaka-st-pauls',m:45},{p:'melaka-river-cruise',m:45},{p:'melaka-portuguese',m:70,at:'13:00',name:'Seafood lunch, Portuguese Settlement'},{p:'muar-sai-kee-434',m:25,by:'16:30'},{p:'@base',m:25},{p:'muar-river-cruise',m:40,by:'17:00',note:'The 5pm boat is about the last, and Ramadan may cut it. Ask your hotel.'},{p:'muar-bazaar',m:40},{p:'muar-dinner',at:'18:00',m:60,name:'Early dinner in the old town',note:'Hokkien families close early tonight to pray.'},{p:'muar-tanjung-emas',at:'19:05',m:50},{p:'muar-uptown',m:80,opt:1},{p:'@base',m:45,name:'Parents turn in',s:'Hotel'},{p:'muar-nan-hai',at:'22:45',m:45,opt:1}]},
  '02-14':back14}},
 'so-four':{label:'Penang finale',group:'four',head:'Penang’s biggest night, then fly home',img:'chew-jetty',why:'No long drive south in the worst traffic. You end with the Jade Emperor’s night on the jetty.',catch:'RM1,032 to drop the car in Penang, plus the flights. Ask about dropping it on 8 Feb: six fewer rental days could cover the fee.',
  days:{'02-12':{title:'Fly to Penang, beach afternoon',img:'batu-ferringhi',base:'penang',fest:1,start:'08:40',items:[
@@ -268,6 +302,7 @@ legs:{
  'yong-peng-breakfast|rnr-ayer-keroh':{cny:{'02-05':115}},'rnr-ayer-keroh|rnr-seremban':{cny:{'02-05':75}},
  'kl|dong-zen-temple':{cny:{'02-06':75},r:{'02-06':3}},'dong-zen-temple|kl':{cny:{'02-06':75},r:{'02-06':3}},'rnr-seremban|mid-valley-lion-dance':{cny:{'02-05':75}},
  'sekinchan-lunch|teluk-intan-tower':{cny:{'02-07':80}},'teluk-intan-tower|taiping':{cny:{'02-07':130}},
+ 'tambun|pun-chun-bidor':{r:{'02-12':3}},'pun-chun-bidor|kkb-paragliding':{r:{'02-12':3}},'kkb|rnr-dengkil':{r:{'02-13':3}},
  'tambun|rnr-tapah':{cny:{'02-12':50},r:{'02-12':2}},'rnr-tapah|rnr-dengkil':{cny:{'02-12':150},r:{'02-12':3}},'rnr-dengkil|muar-glutton-street':{cny:{'02-12':145}},'rnr-dengkil|dataran-pahlawan':{cny:{'02-12':110}},
  'cameron|pun-chun-bidor':{cny:{'02-12':80},r:{'02-12':2}},'pun-chun-bidor|rnr-dengkil':{cny:{'02-12':155}},
  'woodlands|jb-sentral':{mode:'train',n:5,name:'Shuttle Tebrau, 8.00pm'},
