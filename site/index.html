@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230a6660'/%3E%3Cpath d='M5 15l4-7 3 5 2-3 5 5z' fill='%23fff'/%3E%3C/svg%3E">
 <title>Malaysia CNY road trip</title>
-<meta name="claude:search" content="A visual planner for a Chinese New Year self-drive trip in Peninsular Malaysia, 4 to 14 February 2027, for four people. It holds two routes, Langkawi and Penang, with a zoomable map, a photo timeline for each day, alternatives to switch between, hotel shortlists, car rental and border notes, a checklist and a budget. Days can be edited and the choices are saved. Also known as a road trip itinerary, travel planner or trip map.">
+<meta name="claude:search" content="A visual planner for a Chinese New Year self-drive trip in Peninsular Malaysia, 4 to 14 February 2027, for four people. It holds two routes, Langkawi and Penang, with a zoomable map, a photo timeline for each day, a close-up of any stop with photos and its Google Maps listing, alternatives to switch between, hotel shortlists, car rental and border notes, a checklist and a budget. Choices are saved. Also known as a road trip itinerary, travel planner or trip map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
@@ -11,13 +11,13 @@
 </head><body>
 <header class="top"><h1>Malaysia over CNY, 4–14 Feb 2027</h1>
 <div class="opts" id="plans" role="group" aria-label="Plan"><button data-plan="A">Langkawi</button><button data-plan="B">Penang</button></div><button class="link" data-cmp>Compare</button>
-<nav aria-label="Sections"><a href="#trip">Trip</a><a href="#stays">Stays</a><a href="#car">Car and border</a><a href="#prep">To do</a><a href="#info">Info</a></nav>
-<div class="tools"><button class="btn" id="undo" hidden>Undo</button><button class="btn" id="edit" hidden>Edit day</button><span id="save"></span></div></header>
-<div class="ribbon" id="ribbon"></div>
-<main><div class="split" id="split"><div class="left" id="left"></div><div class="mapbox"><div id="map" role="region" aria-label="Route map"></div></div></div>
+<div class="tools"><button class="btn" id="undo" hidden>Undo</button><span id="save"></span></div>
+<nav aria-label="Sections"><a href="#trip">Trip</a><a href="#car">Car and border</a><a href="#prep">To do</a><a href="#info">Info</a></nav></header>
+<div id="pin"><div class="ribbon" id="ribbon"></div></div>
+<main><div class="split" id="split"><div class="left" id="left"></div><div class="mapbox"><section id="spot" aria-label="This stop" hidden></section><div class="mapin"><div id="map" role="region" aria-label="Route map"></div><div id="gmap"></div></div></div></div>
 <div class="wide hide" id="wide"></div></main>
 <dialog id="zoom" aria-label="Photo"></dialog><div class="toast" id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="data/geo.js"></script><script src="data/places.js"></script><script src="data/hotels.js"></script><script src="data/plan.js"></script><script src="data/info.js"></script><script src="data/photos.js"></script><script src="data/routes.js"></script>
+<script src="data/geo.js"></script><script src="data/places.js"></script><script src="data/hotels.js"></script><script src="data/plan.js"></script><script src="data/info.js"></script><script src="data/photos.js"></script><script src="data/gphotos.js"></script><script src="data/routes.js"></script><script src="data/food.js"></script><script src="data/foodroutes.js"></script>
 <script src="app.js"></script>
 </body></html>

@@ -1,6 +1,7 @@
 // Fetches real driving routes (OSRM / OpenStreetMap) for every leg any combination can produce, plus a time matrix for edits.
-import fs from 'node:fs';import {load,lib,combos,ROOT} from './lib.mjs';
-const w=load();const old=w.ROUTES||{geo:{},mat:{ids:[],min:[],km:[]}};w.ROUTES={geo:{},mat:{ids:[],min:[],km:[]}};
+import fs from 'node:fs';import {load,lib,combos,ROOT,BASE} from './lib.mjs';
+const w=load(BASE); // other places to eat have their own file, see food-routes.mjs
+const old=w.ROUTES||{geo:{},mat:{ids:[],min:[],km:[]}};w.ROUTES={geo:{},mat:{ids:[],min:[],km:[]}};
 const D=w.TRIP,T=lib(w),P=id=>D.places[id]||D.bases[id];
 const pairs=new Set();for(const[p,f]of combos(D))for(const d of T.planDays(p,{...f,raw:1}))for(const l of T.walkDay(d).legs)if(!l.mode&&!l.walk)pairs.add(l.a+'|'+l.b);
 const H='https://router.project-osrm.org',zz=ms=>new Promise(r=>setTimeout(r,ms));
