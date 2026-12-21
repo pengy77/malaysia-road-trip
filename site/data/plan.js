@@ -141,9 +141,9 @@ stages:{
  cny:{dates:['02-05','02-06'],opts:['c-kl','c-mlk'],score:1},
  coast:{dates:['02-07'],opts:['co-mirror','co-kk']},
  northA:{dates:['02-08','02-09','02-10','02-11'],opts:['a-ferry','a-fly','a-four']},
- southA:{dates:['02-12','02-13','02-14'],opts:['so-muar','so-kkb','so-mlk','so-four']},
+ southA:{dates:['02-12','02-13','02-14'],opts:['so-kkb','so-muar','so-mlk','so-four']},
  northB:{dates:['02-08','02-09','02-10','02-11'],opts:['b-cam','b-three','b-fin']},
- southB:{dates:['02-12','02-13','02-14'],opts:['so-muar','so-kkb','so-mlk','so-fin']}},
+ southB:{dates:['02-12','02-13','02-14'],opts:['so-kkb','so-muar','so-mlk','so-fin']}},
 plans:{
  A:{name:'Langkawi',stages:['start','cny','coast','northA','southA'],shots:['skybridge','kilim','cenang','tanjung-rhu']},
  B:{name:'Penang',stages:['start','cny','coast','northB','southB'],shots:['kek-lok-si','boh','entopia','batu-ferringhi']}},
@@ -317,7 +317,7 @@ budget:{
   {item:'Car, cover and drivers',lo:4000,hi:4960,basis:'Innova Crysta to Serena with zero excess'},
   {item:'Food',lo:2200,hi:4000,basis:'RM55–100 each a day'},
   {item:'Reunion dinner',lo:680,hi:1200,basis:'Set for four to hotel buffet'},
-  {item:'Tickets and boats',lo:1100,hi:2000,basis:'Sky Mirror, SkyCab, Kilim, sunset cruise'},
+  {item:'Tickets and boats',lo:1100,hi:3320,basis:'Sky Mirror, SkyCab, Kilim, sunset cruise. High end adds KKB paragliding for four'},
   {item:'Ferry and island car',lo:1000,hi:1250,basis:'4 returns, jetty parking, 3 days’ hire'},
   {item:'Petrol and tolls',lo:735,hi:860,basis:'About 2,200 km, RON95 at RM3.37'},
   {item:'Room tax, insurance, data',lo:520,hi:1040,basis:'RM10 a room a night, 4 adults'}],
@@ -325,7 +325,7 @@ budget:{
   {item:'Car, cover and drivers',lo:4000,hi:4960,basis:'Innova Crysta to Serena with zero excess'},
   {item:'Food',lo:2200,hi:4000,basis:'RM55–100 each a day'},
   {item:'Reunion dinner',lo:680,hi:1200,basis:'Set for four to hotel buffet'},
-  {item:'Tickets and boats',lo:900,hi:1500,basis:'Sky Mirror, Entopia, guide, afternoon tea'},
+  {item:'Tickets and boats',lo:900,hi:2820,basis:'Sky Mirror, Entopia, guide, afternoon tea. High end adds KKB paragliding for four'},
   {item:'Petrol and tolls',lo:715,hi:835,basis:'About 2,200 km, RON95 at RM3.37'},
   {item:'Room tax, insurance, data',lo:520,hi:1040,basis:'RM10 a room a night, 4 adults'}]}
 });
