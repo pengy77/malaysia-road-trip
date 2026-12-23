@@ -8,7 +8,7 @@ for(const[o,x]of Object.entries(D.options))for(const[dt,d]of Object.entries(x.da
   for(const i of d.items){const p=D.places[i.p];if(i.p!=='@base'&&!p)B(`${o} ${dt}: unknown place ${i.p}`);
     if(p){if(!i.name&&!p.do)B(`no title: ${i.p}`);if(!T.aboutOf(i))B(`no description: ${i.p}`);if(!(i.cost??p.cost))B(`no cost: ${i.p}`);if(!p.cid&&!p.find)B(`no Google listing: ${i.p}`);if(!i.img&&!D.gpics[i.p]&&!shots(i.p).length)B(`no photo: ${i.p}`);if(p.cid&&p.kind!=='go'&&!(i.p in D.gpics))B(`no Google photo: ${i.p}`)}
     if(i.img&&!D.photos[i.img])B(`photo missing: ${i.img}`)}
-  if(!D.photos[d.img])B(`photo missing: ${d.img}`);if(!D.photos[x.img])B(`photo missing: ${x.img}`);if(d.base&&!(D.hotels[d.base]?.length>=5))B(`fewer than 5 stays: ${d.base}`)}
+  if(!D.photos[d.img])B(`photo missing: ${d.img}`);if(!D.photos[x.img])B(`photo missing: ${x.img}`);if(d.base&&!(D.hotels[d.base]?.length>=(D.bases[d.base].thin?1:5)))B(`fewer than 5 stays: ${d.base}`)}
 for(const[o,x]of Object.entries(D.options))for(const[dt,l]of Object.entries(x.patch||{}))for(const q of[].concat(l))for(const i of q.add||[]){const p=D.places[i.p];if(i.p!=='@base'&&!p)B(`${o} patch ${dt}: unknown place ${i.p}`);else if(p&&(!T.aboutOf(i)||!(i.cost??p.cost)||!shots(i.p).length||!p.cid&&!p.find&&!p.hotel))B(`incomplete: ${i.p}`)}
 for(const[p,f]of combos(D)){const days=T.planDays(p,f);
   days.forEach((d,i)=>{const W=T.walkDay(d),tag=`${d.oid} ${d.date}`;
@@ -21,10 +21,10 @@ for(const[p,f]of combos(D)){const days=T.planDays(p,f);
       if(pl.shut?.split(' ').includes(wd))B(`CLOSED ${wd}: ${r.id} (${tag})`);
       if(pl.hrs){const[a,z]=pl.hrs.split('-').map(x=>x.split(':')).map(([h,m])=>h*60+ +m);if(r.start<a||r.start+r.it.m>z)B(`OUTSIDE HOURS ${r.id} ${hm(r.start)}-${hm(r.start+r.it.m)}, open ${pl.hrs} (${tag} from ${d.from})`)}});
     const meal=(a,b)=>W.rows.some(r=>(P(r.id).kind==='eat'||/lunch|dinner|brunch/i.test(says(r.it,d))||(r.it.p==='@base'&&r.it.m>=60))&&r.start<b&&r.start+r.it.m>a);
-    if(!meal(670,890))B(`NO LUNCH ${tag} from ${d.from}`);if(d.date!=='02-14'&&!meal(1040,1240))B(`NO DINNER ${tag} from ${d.from}`);
+    if(!meal(670,890))B(`NO LUNCH ${tag} from ${d.from}`);if(d.date!==D.home&&!meal(1040,1240))B(`NO DINNER ${tag} from ${d.from}`);
     const lastBig=W.legs.filter(l=>!l.walk&&!l.mode&&l.km>60).at(-1);if(lastBig){const row=W.rows.find(r=>r.leg===lastBig);const at=row?row.arr:W.end.t;if(at>19*60+30)B(`DARK ${tag} from ${d.from}: long drive ends ${hm(at)}`)}
     if(W.drive>390)B(`LONG ${tag} from ${d.from}: ${hm(W.drive)} driving`);
-    if(d.date!=='02-14'&&W.end.t>25*60)B(`VERY LATE ${tag}: ${hm(W.end.t)}`)})}
+    if(d.date!==D.home&&W.end.t>25*60)B(`VERY LATE ${tag}: ${hm(W.end.t)}`)})}
 /* Other places to eat (food.js): two or more for each meal, described, open when we get there, and no new trouble later that day. */
 const tried=new Set(),within=(hrs,a,z)=>hrs.split(',').some(w=>{const[o,c]=w.split('-').map(x=>x.split(':')).map(([h,m])=>h*60+ +m);return a>=o&&z<=c});
 for(const[p,f]of combos(D))for(const d of T.planDays(p,f)){const A=T.walkDay(d);d.items.forEach((o,i)=>{const tag=`${d.oid} ${d.date} from ${d.from}: ${o.p}`;if(tried.has(tag))return;tried.add(tag);

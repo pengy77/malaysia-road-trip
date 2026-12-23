@@ -27,10 +27,10 @@ const cars=n=>`<span class="cars t${n}" role="img" aria-label="Traffic ${n} of 5
 
 /* ---------- state ---------- */
 let S={opts:{},hotels:{},food:{},booked:{},checks:{}};
-const UI={plan:'A',view:'trip',day:null,sel:null,alt:null}; // alt = another place to eat, being looked at
+const UI={plan:Object.keys(D.plans)[0],view:'trip',day:null,sel:null,alt:null}; // alt = another place to eat, being looked at
 const LS='my-cny-2027',LU='my-cny-2027-ui';
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'));Object.assign(UI,JSON.parse(localStorage.getItem(LU)||'{}'))}catch{}
-if(!D.plans[UI.plan])UI.plan='A';
+if(!D.plans[UI.plan])UI.plan=Object.keys(D.plans)[0];
 const undo=[];
 let db=null,ready=false,dirty=false,writing=false;
 const save=$('#save');
@@ -120,7 +120,7 @@ function walkDay(d){
     const arr=t;if(it.at&&mins(it.at)>t)t=mins(it.at);if(it.was)t=opens(place(id).hrs,t);
     rows.push({i,it,id,leg:l,arr,start:t,gap:t-arr,late:it.by&&t>mins(it.by)+4});
     t+=it.m;if(id!=='rest'){loc=id;loc0=id0}});
-  let end=null;const to=d.base||(d.date==='02-14'?'sg':null);
+  let end=null;const to=d.base||(d.date===D.home?'sg':null);
   if(to&&loc!==to){const l=route(loc,to,d.date,loc0);if(l){t+=l.min;legs.push(l)}end={leg:l,t}}else end={leg:null,t};
   return{rows,legs,end,drive:legs.filter(l=>!l.walk&&!l.mode).reduce((s,l)=>s+l.min,0),km:legs.filter(l=>!l.walk&&!l.mode).reduce((s,l)=>s+l.km,0)};
 }
@@ -157,7 +157,7 @@ function mini(days){const P=[...new Set(['jb',...days.map(d=>d.base).filter(Bool
 function pinned(days,W){
   const spans=[],stay=UI.view==='stays',cur=days.find(d=>d.date===UI.day);days.forEach(d=>{const s=spans.at(-1);if(s&&s.base===d.base&&d.base)s.days.push(d);else spans.push({base:d.base,days:[d]})});
   const wide=s=>`style="grid-column:span ${s.days.length}"`,town=s=>{const b=D.bases[s.base];return!b?'Home':s.days.length<2&&b.short?`<span class="full">${esc(b.name)}</span><span class="brief" title="${esc(b.name)}">${esc(b.short)}</span>`:esc(b.name)};
-  const h=`<div class="strip"><a class="all" href="#trip" data-all>${mini(days)}<b>Overview</b></a><div class="rgrid">${spans.map(s=>`<div class="span" ${wide(s)}>${town(s)}</div>`).join('')}
+  const h=`<div class="strip"><a class="all" href="#trip" data-all>${mini(days)}<b>Overview</b></a><div class="rgrid" style="--n:${days.length}">${spans.map(s=>`<div class="span" ${wide(s)}>${town(s)}</div>`).join('')}
   ${days.map((d,i)=>`<button class="dtile" data-day="${d.date}" title="${esc(d.title)}" aria-label="${nice(d.date)}: ${esc(d.title)}">${img(d.img,'',1)}<b>${dt(d.date).w} ${dt(d.date).n}</b><span>${W[i].drive>=20?`<em>${CAR}${dur(W[i].drive)}</em>`:''}</span></button>`).join('')}
   ${spans.map(s=>s.base?`<a class="night" ${wide(s)}></a>`:'').join('')}</div></div>`;
   if(h!==strip)$('#ribbon').innerHTML=strip=h; // redrawn only when it changes, so the photos never blink
@@ -211,9 +211,9 @@ function stats(plan){const ds=planDays(plan),W=ds.map(walkDay),dr=W.map(w=>w.dri
   return{drive:dr.reduce((a,b)=>a+b,0),boat:W.flatMap(w=>w.legs).filter(l=>l.mode==='ferry').reduce((s,l)=>s+l.min,0),max:Math.max(...dr),maxd:ds[dr.indexOf(Math.max(...dr))].date,
     fresh:N('fresh'),sea:N('sea'),hill:N('hill'),moves:new Set(ds.map(d=>d.base).filter(Boolean)).size,lo:b.reduce((s,x)=>s+x.lo,0),hi:b.reduce((s,x)=>s+x.hi,0)}}
 const pips=(n,of)=>`<span class="pips" role="img" aria-label="${n} of ${of}">${'<i class="on"></i>'.repeat(n)}${'<i></i>'.repeat(of-n)}</span>`;
-function compare(){const a=stats('A'),b=stats('B'),K=[['Nights somewhere new',x=>pips(x.fresh,10)],['Nights by the sea',x=>pips(x.sea,10)],['Nights in the hills',x=>pips(x.hill,10)],['Driving',x=>dur(x.drive)+(x.boat?`, plus ${dur(x.boat)} by ferry`:'')],['Longest drive',x=>`${dur(x.max)}, ${nice(x.maxd)}`],['Budget for four',x=>`RM ${(x.lo/1000).toFixed(1)}k–${(x.hi/1000).toFixed(1)}k`]];
-  return`<section class="sec" id="cmp"><h2>Which plan?</h2><div class="scroll"><table class="vs"><thead><tr><th></th>${['A','B'].map(p=>`<th><button class="btn" data-plan="${p}" aria-pressed="${p===UI.plan}">${esc(D.plans[p].name)}</button></th>`).join('')}</tr></thead><tbody>
-  <tr><td>Only in this plan</td>${['A','B'].map(p=>`<td><div class="hl">${D.plans[p].shots.filter(x=>pic(x)).map(x=>`<button data-zoom="${x}" title="${esc(D.photos[x].title)}">${img(x,D.photos[x].title,1)}</button>`).join('')}</div></td>`).join('')}</tr>
+function compare(){const P=Object.keys(D.plans);if(P.length<2)return'';const a=stats(P[0]),b=stats(P[1]),K=[['Nights somewhere new',x=>pips(x.fresh,10)],['Nights by the sea',x=>pips(x.sea,10)],['Nights in the hills',x=>pips(x.hill,10)],['Driving',x=>dur(x.drive)+(x.boat?`, plus ${dur(x.boat)} by ferry`:'')],['Longest drive',x=>`${dur(x.max)}, ${nice(x.maxd)}`],['Budget for four',x=>`RM ${(x.lo/1000).toFixed(1)}k–${(x.hi/1000).toFixed(1)}k`]];
+  return`<section class="sec" id="cmp"><h2>Which plan?</h2><div class="scroll"><table class="vs"><thead><tr><th></th>${P.map(p=>`<th><button class="btn" data-plan="${p}" aria-pressed="${p===UI.plan}">${esc(D.plans[p].name)}</button></th>`).join('')}</tr></thead><tbody>
+  <tr><td>Only in this plan</td>${P.map(p=>`<td><div class="hl">${D.plans[p].shots.filter(x=>pic(x)).map(x=>`<button data-zoom="${x}" title="${esc(D.photos[x].title)}">${img(x,D.photos[x].title,1)}</button>`).join('')}</div></td>`).join('')}</tr>
   ${K.map(([n,f])=>`<tr><td>${n}</td><td>${f(a)}</td><td>${f(b)}</td></tr>`).join('')}</tbody></table></div></section>`}
 
 /* ---------- day ---------- */
@@ -286,15 +286,15 @@ const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 function car(){const C=D.car;return`<h1 style="margin-top:8px">Car and border</h1>
  <table class="picks"><tbody>${C.picks.map(x=>`<tr><td class="mute">${esc(x[0])}</td><td><h2>${esc(x[1])}</h2>${x[4]?`<a href="${esc(x[4])}" target="_blank" rel="noopener">Book</a>`:''}</td><td><b>${esc(x[2])}</b></td><td>${esc(x[3])}</td></tr>`).join('')}</tbody></table>
  <details class="sec"><summary>${C.models.length} cars: will four suitcases fit?</summary><div class="scroll"><table class="stack"><thead><tr><th>Car</th><th>Fit</th><th>Per day</th><th>Boot</th></tr></thead><tbody>${C.models.map(x=>`<tr><td><b>${x.best?'✓ ':''}${esc(x.name)}</b></td><td class="nw"><i class="dot ${{yes:'',tight:'h',no:'o'}[x.fit]}"></i>${{yes:'Yes',tight:'Tight',no:'No'}[x.fit]}</td><td>${esc(x.price)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div></details>
- <details class="sec"><summary>${C.vendors.length} rental companies in JB</summary><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Pickup</th><th>Hours</th><th>Price</th><th>Deposit and cover</th><th>Langkawi</th><th>Watch</th></tr></thead><tbody>${C.vendors.map(x=>`<tr><td><b>${x.best?'✓ ':''}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</b></td><td>${esc(x.pickup)}</td><td>${esc(x.hours)}</td><td>${esc(x.price)}</td><td>${esc(x.cover)}</td><td>${esc(x.lgk)}</td><td>${esc(x.watch)}</td></tr>`).join('')}</tbody></table></div></details>
- <div class="cols"><section class="sec"><h2>Before you drive off</h2>${ul(C.pickup)}</section><div><section class="sec"><h2>Going home on Sun 14 Feb</h2>${ul(C.home)}</section>${UI.plan==='A'?`<section class="sec"><h2>Langkawi ferry</h2>${ul(C.ferry)}</section>`:''}</div></div>`}
+ <details class="sec"><summary>${C.vendors.length} rental companies in JB</summary><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Pickup</th><th>Hours</th><th>Price</th><th>Deposit and cover</th><th>Watch</th></tr></thead><tbody>${C.vendors.map(x=>`<tr><td><b>${x.best?'✓ ':''}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</b></td><td>${esc(x.pickup)}</td><td>${esc(x.hours)}</td><td>${esc(x.price)}</td><td>${esc(x.cover)}</td><td>${esc(x.watch)}</td></tr>`).join('')}</tbody></table></div></details>
+ <div class="cols"><section class="sec"><h2>Before you drive off</h2>${ul(C.pickup)}</section><div><section class="sec"><h2>Going home on ${nice(D.home)}</h2>${ul(C.home)}</section></div></div>`}
 const byDate=s=>s==='Now'?0:+new Date(`${s} ${/Dec/.test(s)?2026:2027}`);
 function prep(){const P=D.prep,L=P.checks.filter(c=>c.plan==='both'||c.plan===UI.plan).sort((a,b)=>byDate(a.by)-byDate(b.by)),n=L.filter(c=>S.checks[c.id]).length;
  return`<div class="dh" style="margin-top:8px"><h1>To do before you go</h1><span class="mute">${n} of ${L.length}</span></div><div class="prog"><i style="width:${n/L.length*100}%"></i></div>
  <div>${L.map(c=>{const ok=S.checks[c.id],late=!ok&&byDate(c.by)&&byDate(c.by)+864e5<Date.now();return`<div class="ck${ok?' done':''}"><input type="checkbox" id="c-${c.id}" data-ck="${c.id}" ${ok?'checked':''}><b class="nw${late?' late':''}">${esc(c.by)}${late?', overdue':''}</b><label for="c-${c.id}"><h3>${esc(c.item)}</h3><span class="mute">${esc(c.why)}</span>${c.link?` <a href="${esc(c.link)}" target="_blank" rel="noopener">Open</a>`:''}</label></div>`}).join('')}</div>`}
 function info(){const P=D.prep,b=budget(UI.plan),tot=k=>b.reduce((s,x)=>s+x[k],0);
  return`<h1 style="margin-top:8px">Budget, weather and safety</h1>
- <div class="cols"><section class="sec"><h2>Budget for four, ${esc(D.plans[UI.plan].name)} plan</h2><table class="num"><tbody>${b.map(x=>`<tr><td>${esc(x.item)}<br><span class="mute">${esc(x.basis)}</span></td><td>${rm(x.lo,x.hi)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${rm(tot('lo'),tot('hi'))}</b></td></tr></tbody></table><p class="mute">${esc(P.fx)}</p></section>
+ <div class="cols"><section class="sec"><h2>Budget for four${Object.keys(D.plans).length>1?`, ${esc(D.plans[UI.plan].name)} plan`:''}</h2><table class="num"><tbody>${b.map(x=>`<tr><td>${esc(x.item)}<br><span class="mute">${esc(x.basis)}</span></td><td>${rm(x.lo,x.hi)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${rm(tot('lo'),tot('hi'))}</b></td></tr></tbody></table><p class="mute">${esc(P.fx)}</p></section>
  <section class="sec"><h2>Weather in early February</h2><table><tbody>${P.weather.map(w=>`<tr><td><b>${esc(w.base)}</b></td><td class="nw"><span class="rng"><i style="left:${(w.lo-12)/24*100}%;width:${(w.hi-w.lo)/24*100}%"></i></span>${w.lo}–${w.hi}°C</td><td>${/\d/.test(w.rain)?`${esc(w.rain)} of rain. `:`${esc(w.rain)}. `}${esc(w.note)}</td></tr>`).join('')}</tbody></table></section></div>
  <section class="sec"><h2>Staying safe</h2><table class="stack"><thead><tr><th>Where</th><th>Good areas</th><th>Avoid</th><th>Watch for</th></tr></thead><tbody>${P.safety.map(s=>`<tr><td><b>${esc(s.place)}</b></td><td>${esc(s.ok)}</td><td>${esc(s.avoid)}</td><td>${esc(s.note)}</td></tr>`).join('')}</tbody></table></section>
  <div class="cols"><section class="sec"><h2>Numbers to save</h2><table class="num"><tbody>${P.contacts.map(c=>`<tr><td>${esc(c[0])}<br><span class="mute">${esc(c[2]||'')}</span></td><td><a href="tel:${esc(c[1].replace(/[^+\d]/g,''))}"><b>${esc(c[1])}</b></a></td></tr>`).join('')}</tbody></table></section><div><section class="sec"><h2>Good manners</h2>${ul(P.manners)}</section><section class="sec"><h2>Still to be confirmed</h2>${ul(P.unsure)}</section></div></div>

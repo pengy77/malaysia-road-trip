@@ -36,7 +36,7 @@ img{display:block;max-width:100%;object-fit:cover;background:var(--tone)}
 /* pinned top: day photos, with the stay as a bar under its nights */
 #pin{position:sticky;top:0;z-index:900;background:var(--bg)}
 .ribbon{padding:0 max(16px,2vw) 2px;overflow-x:auto;scrollbar-width:thin}
-.rgrid{display:grid;grid-template-columns:repeat(11,minmax(84px,1fr));gap:5px;flex:1}
+.rgrid{display:grid;grid-template-columns:repeat(var(--n,10),minmax(84px,1fr));gap:5px;flex:1}
 .strip{display:flex;min-width:1030px}.brief{display:none}@media(max-width:1400px){.full{display:none}.brief{display:inline}}
 .all{--gut:max(16px,2vw);flex:0 0 84px;contain:size;margin-block:5px;position:sticky;left:0;z-index:3;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:3px;padding:8px 4px 5px;margin-right:9px;border-radius:8px;background:var(--actbg);color:var(--act);text-decoration:none;box-shadow:0 0 0 4px var(--bg),calc(var(--gut)*-1) 0 0 4px var(--bg)}
 .all b{font-size:14px;font-weight:600}.all svg{width:calc(100% - 16px);height:100%;overflow:visible;fill:currentColor;stroke:none}.all polyline{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.55}
@@ -209,7 +209,7 @@ dialog img{width:100%;max-height:74vh;object-fit:contain;background:#081a1c}dial
  .left{padding-top:10px!important}.split.stay .mapbox{display:none}
  .night{height:36px}
  .split{display:flex;flex-direction:column;padding:0}
- .mapbox{position:relative;top:0;height:22vh;min-height:170px;margin:10px -16px 14px}.rgrid{grid-template-columns:repeat(11,104px)}.strip{width:max-content;min-width:0}.all{--gut:16px;flex-basis:66px}.all b{font-size:13px}
+ .mapbox{position:relative;top:0;height:22vh;min-height:170px;margin:10px -16px 14px}.rgrid{grid-template-columns:repeat(var(--n,10),104px)}.strip{width:max-content;min-width:0}.all{--gut:16px;flex-basis:66px}.all b{font-size:13px}
  .left{padding:0 16px}
  .mapbox.sel{position:fixed;inset:0;height:auto;margin:0;z-index:1500;background:var(--bg);overflow-y:auto}body.sheet{overflow:hidden}
  .mapbox.sel .mapin{flex:1 0 380px}.mapbox.sel #spot header{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 16px}
