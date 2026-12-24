@@ -2,7 +2,7 @@
 
 Live at https://skylartan.com/malaysia-road-trip/
 
-To work on it locally, open `site/index.html` in a browser. It needs internet for the map library, fonts and Google photos.
+To work on it locally, open `site/index.html` in a browser. It needs internet for the map library, street map, fonts and Google photos.
 
 | To change | Edit |
 |---|---|
@@ -20,7 +20,9 @@ A stop drawn as a red lantern is a New Year event; every other stop is a blue ci
 
 The overview picks one main stop for each morning, afternoon and evening by itself: festival first, then sights, then food, weighed by how long you stay. To choose or name it yourself, add `top:'Headline'` to that stop in `plan.js`.
 
-`cid` is the number in a Google Maps link such as `google.com/maps?cid=123`. Clicking a stop shows that listing, with live rating and reviews, next to its photo. An activity shows the cover photo of that listing. To use our own photo instead, empty its line in `gphotos.js`. Without a `cid`, the page searches Google for `find` or the name. `g` is the rating and review count seen between 21 and 24 Dec 2026.
+`cid` is the number in a Google Maps link such as `google.com/maps?cid=123`. Clicking a stop opens its panel, with a link to that listing's live rating and reviews. An activity shows the cover photo of that listing. To use our own photo instead, empty its line in `gphotos.js`. Without a `cid`, the page searches Google for `find` or the name. `g` is the rating and review count seen between 21 and 24 Dec 2026.
+
+A stop's panel keeps the day's route on the map, so you can see where the place sits in the day. Only that stop's pin and the two trips around it keep their colour; every other pin and road goes grey. The strip right above the map says the same in words, its two lines drawn like those two trips: the stop before, the trip, this stop, the trip, the stop after. Its two ends, and the left and right arrow keys, step to those stops. Beside the photo the panel says only what fits the photo's height, so the map keeps its size from stop to stop. More shows the rest and stays on until Less is pressed. On a phone the sheet runs photo, strip, map, then all the details. The map opens on the whole day. Close-up zooms to the stop and the stops next to it on OpenStreetMap's streets, and follows the route as you step. A stop more than 25 km away is left out of the close-up unless the stop stands alone on the road. A day's own map stays the drawn one; streets also appear when you zoom in by hand. If the streets cannot load, the drawn map is used everywhere.
 
 Opening a meal shows its first choice and two or three other places in a row. Tapping one shows its own page; “Eat here instead” swaps it into that day, with its drive times, and Undo or the first tile brings the first choice back. The list is `alts` in `food.js`, keyed by stop, or by date and stop. Each place carries `veg` (2 all vegetarian, 1 some, 0 few). House rules: no beef, always look for a vegetarian one, Indian food only when nothing else is open. Its hours and ratings were read between 21 and 24 Dec 2026, and most kitchens have not confirmed New Year opening.
 

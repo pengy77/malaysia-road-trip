@@ -66,7 +66,7 @@ img{display:block;max-width:100%;object-fit:cover;background:var(--tone)}
 .mapbox{position:sticky;top:var(--pin);height:calc(100vh - var(--pin) - var(--cut,0px));height:calc(100dvh - var(--pin) - var(--cut,0px));display:flex;flex-direction:column}
 .mapin{position:relative;flex:1;min-height:0}
 #gmap{display:contents}#gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;opacity:0;transition:opacity .25s}#gmap iframe.on{opacity:1}
-#spot{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;background:var(--bg);display:grid;gap:8px;padding:0 0 10px}#spot[hidden]{display:none}
+#spot{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;background:var(--bg);display:grid;grid-auto-rows:max-content;gap:8px;padding:0 0 10px}#spot[hidden]{display:none}
 #spot header{display:flex;gap:6px 12px;align-items:center;padding:4px 16px 0 0}#spot h2{flex:1;font-size:21px}#spot .btn{flex:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}a[href^="tel:"]{white-space:nowrap}
 .sm{display:none}
 .gal{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
@@ -81,25 +81,36 @@ img{display:block;max-width:100%;object-fit:cover;background:var(--tone)}
 .eat button:not([aria-current=true],:hover,:focus-visible){color:var(--mute)}.eat button:not([aria-current=true],:hover,:focus-visible) img{filter:grayscale(1);opacity:.62}.eat button:not([aria-current=true]) b::after{content:"›";color:var(--act);margin-left:5px}.eat button:not([aria-current=true],:hover,:focus-visible) .g{color:inherit}
 .btn[data-eat]{background:var(--act);color:var(--on)}
 #spot:has(.eat) :is(.gal button,.gal figure){height:clamp(112px,17vh,230px)}
-/* A picked stop, top to bottom: its photo beside its name and what to know, the slice of the day it sits in, then the day's route. The map never gets less than about half the column. */
+/* A picked stop, top to bottom: its photo beside its name and what to know, the slice of the day it sits in, then the day's route.
+   Beside the photo only what fits the photo's height shows, so the map keeps its size from stop to stop. More shows the rest: the panel then
+   grows and, when it must, scrolls, and the map keeps at least 34% of the column. */
+.txt{display:flex;flex-direction:column;gap:6px;min-height:0}.xp{display:none}.know [hidden]{display:none}
 @media(min-width:901px){
- .sel .mapin{flex:1 0 50%}
- .sel #spot{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 16px;align-content:start;padding-top:6px}
- .sel #spot>*{grid-column:1/-1}.sel #spot>.eat{order:-2}.sel #spot>.gal{order:-1;grid-column:1;grid-row:span 2;align-self:start}
- .sel #spot:has(>.gal)>:is(header,.know){grid-column:2}.sel #spot>header{align-items:start;padding:0 16px 0 0}.sel #spot>header h2{padding-top:3px}.sel #spot [data-unpick]{order:3;padding:5px 10px}
- .sel .gal>*{width:100%;height:auto;aspect-ratio:3/2}.sel .gal>:not(:only-child){width:90%}#spot:has(.eat)>.gal>*{height:auto;aspect-ratio:2}
+ .sel .mapin{flex:1 0 44%}.sel:has(#spot.full) .mapin{flex-basis:34%}
+ .sel #spot.under .hop::before{content:"";position:absolute;inset:-26px 0 100%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+ .sel #spot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-content:start;padding:0}
+ .sel #spot>*{grid-column:1/-1}.sel #spot>.gal{grid-column:1;align-self:start}.sel #spot>.gal+.txt{grid-column:2}
+ .sel .hop{position:sticky;bottom:0;z-index:2;background:var(--bg);padding-block:5px 8px}
+ .sel .txt{position:relative}.sel .txt header{align-items:start;padding:0 16px 0 0}.sel .txt h2{padding-top:3px}.sel #spot [data-unpick]{order:3;padding:5px 10px}
+ .sel .gal{aspect-ratio:4/3}.sel #spot .gal>:is(button,figure){width:100%;height:100%}.sel #spot .gal>:not(:only-child){width:90%}
  .sel .gal img{position:absolute;inset:0;width:100%;height:100%;min-width:0}
- .sel .facts{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+ .sel .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 0}.sel .facts>div{min-width:56px;max-width:100%}
+ .sel .txt>.xp:not([hidden]){display:block;align-self:start;padding:1px 0;color:var(--act);font-size:13px;font-weight:600}.sel .xp::after{content:" ▾"}.sel .xp[aria-expanded=true]::after{content:" ▴"}.sel .xp:hover{text-decoration:underline;text-underline-offset:2px}
+ .sel .eat{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:6px 12px}.sel .eat button{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:8px;align-content:center;align-self:start}
+ .sel .eat img{grid-row:1/3;height:38px;margin:0;border-radius:6px}.sel .eat b{display:block;white-space:nowrap;text-overflow:ellipsis}
 }
 /* The slice: grey pin, trip, this stop's own pin, trip, grey pin. Dashes and a vehicle mean travel, as down the day. The ends are links to those stops. */
+.hop,.leaflet-container{--near:color-mix(in srgb,var(--go) 55%,var(--ink))}
 .hop{display:flex;align-items:center;gap:8px;padding-right:16px;font-size:13.5px;color:var(--mute);white-space:nowrap}
 .hop .to{display:inline-flex;align-items:center;gap:7px;flex:0 1 auto;font-weight:500}.hop .to:empty{display:none}.hop .to span{overflow:hidden;text-overflow:ellipsis}
 .hop button.to{color:var(--act);font-weight:600}.hop button.to:hover span{text-decoration:underline;text-underline-offset:2px}.hop i{font-style:normal;font-weight:700;font-size:16px;line-height:1}
-.hop em{flex:1 1 0;min-width:max-content;display:flex;align-items:center;gap:6px;font-style:normal}.hop em .vi{flex:none;color:var(--go)}
-.hop em::before,.hop em::after{content:"";flex:1 1 6px;min-width:6px;height:2px;background:repeating-linear-gradient(90deg,var(--go) 0 4px,transparent 4px 8px)}.hop em.nil::after{content:none}
+.hop em{flex:1 1 0;min-width:max-content;display:flex;align-items:center;gap:6px;font-style:normal}.hop em .vi{flex:none;color:var(--near)}
+.hop em::before,.hop em::after{content:"";flex:1 1 6px;min-width:6px;height:3px;border-radius:2px;background:var(--near)}.hop em.nil::before,.hop em.nil::after{content:none}
 .hop .n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:700;background:var(--see);color:var(--onsee)}
 .hop .n.fest{background:var(--lant);color:#fff}.hop .n.bed{background:var(--bed);color:var(--onbed)}.hop .n.pt{width:12px;height:12px;margin:0 6px;background:var(--go)}.hop .n .bd{width:13px;height:10px}
 .hop .to .n{background:var(--off);color:var(--mute)}
+/* Where the names do not fit beside the pins they go under them. */
+@media(max-width:1150px){.hop,.sel .hop{padding-bottom:26px}.hop .to{position:relative}.hop .to span{position:absolute;top:calc(100% + 3px);max-width:min(44vw,220px);font-size:13px}.hop .to:first-child span{left:0}.hop .to:last-child span{right:0}}
 /* how much of the day the map frames */
 .fit{position:absolute;z-index:3;left:10px;top:10px;display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--bg);box-shadow:0 1px 4px rgba(6,24,26,.22)}.fit[hidden]{display:none}
 .fit button{padding:4px 10px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute)}.fit button:hover{color:var(--ink)}.fit button[aria-pressed=true]{background:var(--actbg);color:var(--act)}
@@ -215,11 +226,11 @@ dialog img{width:100%;max-height:74vh;object-fit:contain;background:#081a1c}dial
 /* map */
 .leaflet-container{background:var(--sea)!important}
 /* OpenStreetMap's streets, toned down so the route and pins lead; turned dark at night */
-.leaflet-streets-pane{filter:saturate(.55) contrast(.92) brightness(1.04)}.leaflet-streets-pane .leaflet-tile{width:256.6px!important;height:256.6px!important}
+.leaflet-streets-pane{filter:saturate(.2) contrast(.8) brightness(1.12)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-streets-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.85) contrast(.9)}}:root[data-theme=dark] .leaflet-streets-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.85) contrast(.9)}
 .lnd{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-opacity:1;stroke-width:1}.nbr{fill:var(--far);fill-opacity:1;stroke:none}
 .mw{stroke:light-dark(#b9c9c5,#47666a);fill:none}.mw2{stroke:light-dark(#d5dfdb,#334f53);fill:none}
-.rt{fill:none;stroke-linecap:round;stroke-linejoin:round}.rt0{stroke:var(--bg);opacity:.9}.rt1{stroke:var(--go)}.rt.dim{stroke:color-mix(in srgb,var(--go) 42%,var(--bg))}.rt.near{stroke:var(--act);stroke-width:5}.rt.on{stroke:var(--act)}.rt.g{stroke:var(--gfill)}.rt.m{stroke:var(--mfill)}.rt.b{stroke:var(--bfill)}
+.rt{fill:none;stroke-linecap:round;stroke-linejoin:round}.rt0{stroke:var(--bg);opacity:.9}.rt1{stroke:var(--go)}.rt.dim{stroke:color-mix(in srgb,var(--go) 58%,var(--land))}.rt.near{stroke:var(--near);stroke-width:5}.rt.on{stroke:var(--act)}.rt.g{stroke:var(--gfill)}.rt.m{stroke:var(--mfill)}.rt.b{stroke:var(--bfill)}
 .pin{display:flex!important;align-items:center;justify-content:center;gap:4px;border-radius:13px;background:var(--see);color:var(--onsee);white-space:nowrap;font-weight:700;font-size:13px;box-shadow:0 0 0 2px var(--bg)}
 .pin.hot{transform:scale(1.35);z-index:9999!important}
 .pin i{display:grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;background:#fde9e4}
@@ -247,8 +258,8 @@ dialog img{width:100%;max-height:74vh;object-fit:contain;background:#081a1c}dial
  .mapbox{position:relative;top:0;height:22vh;min-height:170px;margin:10px -16px 14px}.rgrid{grid-template-columns:repeat(var(--n,10),104px)}.strip{width:max-content;min-width:0}.all{--gut:16px;flex-basis:66px}.all b{font-size:13px}
  .left{padding:0 16px}
  .mapbox.sel{position:fixed;inset:0;height:auto;margin:0;z-index:1500;background:var(--bg);overflow-y:auto}body.sheet{overflow:hidden}
- .mapbox.sel .mapin{flex:1 0 380px}.mapbox.sel #spot header{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 16px}
- .mapbox.sel .know,.mapbox.sel .eat{padding:0 16px}.sm{display:block}span.sm{display:inline}.lg{display:none}.gal button,.gal figure{height:clamp(170px,30vh,300px)}
+ .mapbox.sel{gap:8px}.mapbox.sel .mapin{order:1;flex:none;height:clamp(280px,48vh,460px);z-index:0}.mapbox.sel #spot,.mapbox.sel .txt{display:contents}.mapbox.sel .hop .to{min-height:44px}.mapbox.sel .hop{padding-inline:16px}.mapbox.sel .gal{order:-1;flex:none}.mapbox.sel .eat{order:-2}.mapbox.sel #spot header{order:-3;position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 16px}
+ .mapbox.sel .know,.mapbox.sel .eat{padding:0 16px}.mapbox.sel .know{order:2;padding-bottom:22px}.mapbox.sel .leaflet-control-zoom{display:none}.sm{display:block}span.sm{display:inline}.lg{display:none}.gal button,.gal figure{height:clamp(150px,24vh,260px)}
  .ribbon{padding:0 16px 4px}
 }
 @media(max-width:600px){
