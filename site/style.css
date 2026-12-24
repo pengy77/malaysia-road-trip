@@ -63,10 +63,10 @@ img{display:block;max-width:100%;object-fit:cover;background:var(--tone)}
 
 /* split */
 .split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 26px;padding:0 0 0 max(16px,2vw)}.left{padding-top:6px}
-.mapbox{position:sticky;top:var(--pin);height:calc(100vh - var(--pin));height:calc(100dvh - var(--pin));display:flex;flex-direction:column}
+.mapbox{position:sticky;top:var(--pin);height:calc(100vh - var(--pin) - var(--cut,0px));height:calc(100dvh - var(--pin) - var(--cut,0px));display:flex;flex-direction:column}
 .mapin{position:relative;flex:1;min-height:0}
 #gmap{display:contents}#gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;opacity:0;transition:opacity .25s}#gmap iframe.on{opacity:1}
-#spot{flex:none;background:var(--bg);display:grid;gap:8px;padding:0 0 10px}#spot[hidden]{display:none}
+#spot{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;background:var(--bg);display:grid;gap:8px;padding:0 0 10px}#spot[hidden]{display:none}
 #spot header{display:flex;gap:6px 12px;align-items:center;padding:4px 16px 0 0}#spot h2{flex:1;font-size:21px}#spot .btn{flex:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}a[href^="tel:"]{white-space:nowrap}
 .sm{display:none}
 .gal{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
@@ -81,6 +81,28 @@ img{display:block;max-width:100%;object-fit:cover;background:var(--tone)}
 .eat button:not([aria-current=true],:hover,:focus-visible){color:var(--mute)}.eat button:not([aria-current=true],:hover,:focus-visible) img{filter:grayscale(1);opacity:.62}.eat button:not([aria-current=true]) b::after{content:"›";color:var(--act);margin-left:5px}.eat button:not([aria-current=true],:hover,:focus-visible) .g{color:inherit}
 .btn[data-eat]{background:var(--act);color:var(--on)}
 #spot:has(.eat) :is(.gal button,.gal figure){height:clamp(112px,17vh,230px)}
+/* A picked stop, top to bottom: its photo beside its name and what to know, the slice of the day it sits in, then the day's route. The map never gets less than about half the column. */
+@media(min-width:901px){
+ .sel .mapin{flex:1 0 50%}
+ .sel #spot{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 16px;align-content:start;padding-top:6px}
+ .sel #spot>*{grid-column:1/-1}.sel #spot>.eat{order:-2}.sel #spot>.gal{order:-1;grid-column:1;grid-row:span 2;align-self:start}
+ .sel #spot:has(>.gal)>:is(header,.know){grid-column:2}.sel #spot>header{align-items:start;padding:0 16px 0 0}.sel #spot>header h2{padding-top:3px}.sel #spot [data-unpick]{order:3;padding:5px 10px}
+ .sel .gal>*{width:100%;height:auto;aspect-ratio:3/2}.sel .gal>:not(:only-child){width:90%}#spot:has(.eat)>.gal>*{height:auto;aspect-ratio:2}
+ .sel .gal img{position:absolute;inset:0;width:100%;height:100%;min-width:0}
+ .sel .facts{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+}
+/* The slice: grey pin, trip, this stop's own pin, trip, grey pin. Dashes and a vehicle mean travel, as down the day. The ends are links to those stops. */
+.hop{display:flex;align-items:center;gap:8px;padding-right:16px;font-size:13.5px;color:var(--mute);white-space:nowrap}
+.hop .to{display:inline-flex;align-items:center;gap:7px;flex:0 1 auto;font-weight:500}.hop .to:empty{display:none}.hop .to span{overflow:hidden;text-overflow:ellipsis}
+.hop button.to{color:var(--act);font-weight:600}.hop button.to:hover span{text-decoration:underline;text-underline-offset:2px}.hop i{font-style:normal;font-weight:700;font-size:16px;line-height:1}
+.hop em{flex:1 1 0;min-width:max-content;display:flex;align-items:center;gap:6px;font-style:normal}.hop em .vi{flex:none;color:var(--go)}
+.hop em::before,.hop em::after{content:"";flex:1 1 6px;min-width:6px;height:2px;background:repeating-linear-gradient(90deg,var(--go) 0 4px,transparent 4px 8px)}.hop em.nil::after{content:none}
+.hop .n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:700;background:var(--see);color:var(--onsee)}
+.hop .n.fest{background:var(--lant);color:#fff}.hop .n.bed{background:var(--bed);color:var(--onbed)}.hop .n.pt{width:12px;height:12px;margin:0 6px;background:var(--go)}.hop .n .bd{width:13px;height:10px}
+.hop .to .n{background:var(--off);color:var(--mute)}
+/* how much of the day the map frames */
+.fit{position:absolute;z-index:3;left:10px;top:10px;display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--bg);box-shadow:0 1px 4px rgba(6,24,26,.22)}.fit[hidden]{display:none}
+.fit button{padding:4px 10px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mute)}.fit button:hover{color:var(--ink)}.fit button[aria-pressed=true]{background:var(--actbg);color:var(--act)}
 #map{position:absolute;inset:0;background:var(--sea);font:13px Barlow,sans-serif;z-index:1}
 .wide{padding:8px max(16px,2vw) 50px;max-width:1240px}
 
@@ -143,6 +165,12 @@ ul{margin:0;padding-left:17px;display:grid;gap:4px;font-size:13.5px}ul li::marke
 .tl>:last-child .rail::before,.errand:has(+.leg) .rail::before{content:none}
 .body{padding:2px 0 14px}.it h3{font-size:17px;line-height:1.3}.it.errand h3{font-size:15px;font-weight:500;padding:3px 0 8px;grid-column:3/-1}.ttl{font-weight:inherit;text-align:left}
 .body p{color:var(--mute);margin-top:3px;max-width:56ch}
+/* where: the place, under what we do there. The pin marks it as a place name. */
+.pl{position:relative;padding-left:16px}.mk{position:absolute;left:0;top:.28em;width:10px;height:13px;color:var(--go)}
+.body .pl{margin-top:1px;color:var(--ink);font-weight:500;text-wrap:balance}.pl .g{margin-left:9px;font-size:13px}
+.errand .pl{display:inline-block;margin-left:10px;font-size:13.5px;font-weight:400;color:var(--mute)}
+/* on a one-line row the arrow closes the line, after the place, so it never reads as “title › place” */
+.errand .ttl:has(+.pl)::after{content:none}.errand .pl::after{content:"\203A";color:var(--act);font-weight:600;font-size:15px;margin-left:7px}
 .body h3{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.it h3 .g,.it h3 small{font-size:13px;white-space:nowrap}.it h3 small{font-weight:600;color:var(--mute)}.maybe{background:var(--tone);border-radius:9px;padding:1px 9px}
 .it[data-n]{cursor:pointer}.it[data-n]:hover .ttl,.it[data-on] .ttl{color:var(--act)}.it[data-n]::before{content:"";position:absolute;inset:-6px -8px -6px -6px;border-radius:12px;z-index:-1}.it[data-n]:hover::before{background:var(--tone)}.it[data-on]::before,.it[data-on]:hover::before{background:var(--actbg)}
 .it>.ph{border-radius:10px;overflow:hidden;align-self:start}.it>.ph img{width:100%;aspect-ratio:3/2;transition:transform .3s}.it:hover>.ph img{transform:scale(1.03)}.it:has(+.it)>.ph{margin-bottom:16px}.it[data-n]:has(+.it)::before{bottom:8px}
@@ -186,15 +214,22 @@ dialog img{width:100%;max-height:74vh;object-fit:contain;background:#081a1c}dial
 
 /* map */
 .leaflet-container{background:var(--sea)!important}
+/* OpenStreetMap's streets, toned down so the route and pins lead; turned dark at night */
+.leaflet-streets-pane{filter:saturate(.55) contrast(.92) brightness(1.04)}.leaflet-streets-pane .leaflet-tile{width:256.6px!important;height:256.6px!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-streets-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.85) contrast(.9)}}:root[data-theme=dark] .leaflet-streets-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.85) contrast(.9)}
 .lnd{fill:var(--land);fill-opacity:1;stroke:var(--coast);stroke-opacity:1;stroke-width:1}.nbr{fill:var(--far);fill-opacity:1;stroke:none}
 .mw{stroke:light-dark(#b9c9c5,#47666a);fill:none}.mw2{stroke:light-dark(#d5dfdb,#334f53);fill:none}
-.rt{fill:none;stroke-linecap:round;stroke-linejoin:round}.rt0{stroke:var(--bg);opacity:.9}.rt1{stroke:var(--go)}.rt.on{stroke:var(--act)}.rt.g{stroke:var(--gfill)}.rt.m{stroke:var(--mfill)}.rt.b{stroke:var(--bfill)}
+.rt{fill:none;stroke-linecap:round;stroke-linejoin:round}.rt0{stroke:var(--bg);opacity:.9}.rt1{stroke:var(--go)}.rt.dim{stroke:color-mix(in srgb,var(--go) 42%,var(--bg))}.rt.near{stroke:var(--act);stroke-width:5}.rt.on{stroke:var(--act)}.rt.g{stroke:var(--gfill)}.rt.m{stroke:var(--mfill)}.rt.b{stroke:var(--bfill)}
 .pin{display:flex!important;align-items:center;justify-content:center;gap:4px;border-radius:13px;background:var(--see);color:var(--onsee);white-space:nowrap;font-weight:700;font-size:13px;box-shadow:0 0 0 2px var(--bg)}
 .pin.hot{transform:scale(1.35);z-index:9999!important}
 .pin i{display:grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;background:#fde9e4}
 .pin.bed{background:var(--bed);color:var(--onbed)}.pin:not(.bed)>.bd{width:22px;height:22px;padding:5.5px 3.5px;margin-left:-5px;border-radius:50%;background:var(--bed);color:var(--onbed)}
 .bpin{border-radius:50%;box-shadow:0 0 0 3px var(--bg);overflow:visible;background:var(--see)}
 .pin.dot{margin:0;box-shadow:0 0 0 2px var(--bg);background:var(--go)}
+/* With a stop picked, only its pin keeps its colour. */
+.pin.off,.pin.off.bed,.pin.off.fest{background:var(--off);color:var(--mute);box-shadow:0 0 0 2px var(--bg),0 1px 4px 1px rgba(6,24,26,.2)}
+.pin.off.fest::before,.pin.off.fest::after{background:var(--go)}.pin.off i,.pin.off:not(.bed)>.bd{background:var(--bg);color:var(--mute)}.pin.off .lant{filter:grayscale(1)}
+.lab.off{font-weight:500;color:var(--mute)}
 .leaflet-container .bpin img{width:100%!important;height:100%!important;border-radius:50%}
 .lab{white-space:nowrap;font-weight:600;font-size:13px;color:var(--ink);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 5px var(--land),0 0 6px var(--land)}
 .lab small{display:block;font-weight:500;color:var(--mute);font-size:12px}.lab.l{transform:translateX(-100%);text-align:right}

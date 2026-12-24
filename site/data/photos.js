@@ -1,6 +1,8 @@
 /* Our own photos, all openly licensed: days, overview and any stop without a Google photo (gphotos.js). Credits show on the To do page. like:1 = a similar scene, not this exact place. */
 Object.assign(window.TRIP??={}, {photos:{
 "kkb-street":{title:"Lanterns over Kuala Kubu Bharu",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Kuala_Kubu_Bharu_6.jpg"},
+"fraser-clock":{title:"Clock tower, Fraser’s Hill",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Frasers_Hill_4.jpg"},
+"hemmant-trail":{title:"Start of the Hemmant Trail",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Hemmant_Trail_1.jpg"},
 "kkb-mural":{title:"Mural lane, Kuala Kubu Bharu",by:"angys",lic:"CC BY-SA 4.0",page:"https://commons.wikimedia.org/wiki/File:Kuala_Kubu_Bharu_mural_(220712)_01.jpg"},
 "kkb-temple":{title:"Rainbow steps, Ngok San Temple",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Ngok_San_Temple_1.jpg"},
 "kkb-dam":{title:"Sungai Selangor Dam",by:"Slleong",lic:"CC0",page:"https://commons.wikimedia.org/wiki/File:Sungai_Selangor_Dam_2.jpg"},

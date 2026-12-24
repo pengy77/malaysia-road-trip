@@ -7,6 +7,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const hm=m=>{m=Math.round(m/5)*5;const h=Math.floor(m/60)%24,n=m%60;return(h%12||12)+(n?'.'+String(n).padStart(2,'0'):'')+(h<12?'am':'pm')};
 const CAR='<svg class="car" viewBox="0 0 16 11" role="img" aria-label="Driving"><path fill="currentColor" d="M3.2 1.3C3.4.5 4 0 4.8 0h6.4c.8 0 1.4.5 1.6 1.3L13.6 4c.9.2 1.4.9 1.4 1.8V9h-1v1.2c0 .4-.4.8-.8.8h-.9c-.4 0-.8-.4-.8-.8V9h-7v1.2c0 .4-.4.8-.8.8h-.9c-.4 0-.8-.4-.8-.8V9H1V5.800C1 4.900 1.500 4.200 2.400 4zM3.700 4h8.600l-.7-2.300H4.400z"/></svg>';
 const BED='<svg class="bd" viewBox="0 0 18 13" aria-hidden="true"><path fill="currentColor" d="M0 0h2v7h14V5.500h2V13h-2v-2.500H2V13H0zM8 2h6a3 3 0 0 1 3 3v1H8z"/><circle cx="5" cy="4" r="1.900" fill="currentColor"/></svg>';
+const PIN='<svg class="mk" viewBox="0 0 10 13" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 0a5 5 0 0 1 5 5c0 3.3-3.6 6.7-5 8C3.6 11.7 0 8.3 0 5a5 5 0 0 1 5-5zm0 3.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/></svg>';
 const ico=(d,w=16)=>`<svg class="vi" viewBox="0 0 ${w} 16" aria-hidden="true">${d}</svg>`;
 const VEH={drive:ico('<path fill="currentColor" d="M3.3 3.6C3.5 2.900 4.100 2.400 4.900 2.400h6.200c.8 0 1.400.5 1.600 1.200l.8 2.700c.9.2 1.500.9 1.500 1.800v3.200h-1v1.300c0 .5-.4.9-.9.9h-.8c-.5 0-.9-.4-.9-.9v-1.300H4.600v1.300c0 .5-.4.9-.9.9h-.8c-.5 0-.9-.4-.9-.9v-1.300H1V8.100c0-.9.600-1.600 1.500-1.800zM3.900 6.200h8.200l-.7-2.300H4.600zM4 9.700a.9.9 0 1 0 0-1.800.9.9 0 0 0 0 1.800zm8 0a.9.9 0 1 0 0-1.800.9.9 0 0 0 0 1.800z"/>'),
   walk:ico('<circle cx="9" cy="2.300" r="1.600" fill="currentColor"/><path d="M8.600 5.500 7.700 9.600l2.400 2 .8 3.200M7.700 9.600 6.800 12l-2.200 2.700M8.600 5.500 6 6.700l-.7 2.500M8.600 5.500l1.500 2.200 2.200.7" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>'),
@@ -218,6 +219,7 @@ function compare(){const P=Object.keys(D.plans);if(P.length<2)return'';const a=s
 
 /* ---------- day ---------- */
 /* The day reads in one pass, on one fixed grid: time, numbered line, what, photo. Every photo is the same size and every trip the same height.
+   A stop says what we do, then where: the place as Google lists it, with a pin and its rating, then one line about it.
    A solid coloured line = time at a place, a dashed one with a car = getting to the next. Errands such as check-in are one plain row.
    Cost, hours, warnings and jams wait behind a click: in the stop's panel, on the drive, or under Good to know. */
 const errand=(it,id)=>it.p==='@base'||place(id).kind==='go';
@@ -237,14 +239,14 @@ const sure=(p,it)=>{const n=p.tel||[it.note,p.tip,p.open].join(' ').match(TEL)?.
 function dayView(d,w,days){
   const I=D.dayInfo[d.date],T=worst(w,d.date),i=days.indexOf(d),alt=optTabs(d.st,d.oid);
   let n=0;const seen=new Set(),fresh=L=>{const x=L.find(k=>!seen.has(k))||L[0];if(x)seen.add(x);return x};
-  const plain=(t,m,bed,name,i,x='')=>`<li class="it errand"${i==null?'':` data-n="${i}"`}>${when(t,m)}<span class="rail">${bed?`<b class="bed">${/^(leave )?home$/i.test(name)?'⌂':BED}</b>`:'<b class="pt"></b>'}</span><h3>${i==null?esc(name):`<button class="ttl" data-pick="${i}">${esc(name)}</button>`}${x}</h3></li>`;
+  const plain=(t,m,bed,name,i,x='',at='')=>`<li class="it errand"${i==null?'':` data-n="${i}"`}>${when(t,m)}<span class="rail">${bed?`<b class="bed">${/^(leave )?home$/i.test(name)?'⌂':BED}</b>`:'<b class="pt"></b>'}</span><h3>${i==null?esc(name):`<button class="ttl" data-pick="${i}">${esc(name)}</button>`}${at&&at!==name?`<span class="pl">${PIN}${esc(at)}</span>`:''}${x}</h3></li>`;
   let rests=[];
   const rows=w.rows.map((r,x)=>{const p=place(r.id),it=r.it,name=titleOf(it,d),late=r.late?`<span class="late">Late: be there by ${hm(mins(it.by))}</span>`:'';
     if(pause(r)&&(w.rows[x+1]?w.rows[x+1].leg:w.end.leg)){rests.push(r);return''}
-    const way=legRow(r.leg,r.gap,rests);rests=[];if(errand(it,r.id))return way+plain(r.start,it.m,it.p==='@base',name,r.i,late);
-    n++;const s=spot(r.id),what=aboutOf(it),ph=fresh(shots(r.id,it));
+    const way=legRow(r.leg,r.gap,rests);rests=[];if(errand(it,r.id))return way+plain(r.start,it.m,it.p==='@base',name,r.i,late,it.p==='@base'?'':p.name);
+    n++;const s=spot(r.id),what=aboutOf(it),ph=fresh(shots(r.id,it)),star=s.g?`<span class="g" title="Google rating on 21 Dec 2026">★ ${s.g[0].toFixed(1)}</span>`:'',where=s.name!==name;
     return way+`<li class="it${it.fest?' fest':''}${it.opt?' opt':''}" data-n="${r.i}">${when(r.start,it.m)}<span class="rail"><b${it.fest?' title="New Year event"':''}>${n}</b></span><div class="body">
-    <h3><button class="ttl" data-pick="${r.i}">${esc(name)}</button>${it.fest?'<span class="vh">New Year event</span>':''}${s.g?`<span class="g" title="Google rating on 21 Dec 2026">★ ${s.g[0].toFixed(1)}</span>`:''}${it.opt?'<small class="maybe">Optional</small>':''}${late}</h3>${what?`<p>${esc(what)}</p>`:''}</div>
+    <h3><button class="ttl" data-pick="${r.i}">${esc(name)}</button>${it.fest?'<span class="vh">New Year event</span>':''}${where?'':star}${it.opt?'<small class="maybe">Optional</small>':''}${late}</h3>${where?`<p class="pl">${PIN}${esc(s.name)}${star}</p>`:''}${what?`<p>${esc(what)}</p>`:''}</div>
     ${ph?`<button class="ph" data-pick="${r.i}" tabindex="-1" aria-hidden="true">${shot(ph,'')}</button>`:''}</li>`}).join('');
   const stops=w.rows.filter(r=>place(r.id).lat).map(r=>place(r.id));
   const seq=[place(d.from),...stops,...(d.base?[place(d.base)]:[place('sg')])].filter((p,j,a)=>!j||p!==a[j-1]);
@@ -270,7 +272,7 @@ function stays(d,days){
     'Booking.com':`https://www.booking.com/hotel/my/${s.at}.en-gb.html?checkin=${i}&checkout=${o}&group_adults=4&no_rooms=${r}&group_children=0&selected_currency=SGD`,
     'Trip.com':`https://sg.trip.com/hotels/detail/?hotelId=${s.at}&checkIn=${i}&checkOut=${o}&crn=${r}&adult=4&children=0&curr=SGD&locale=en-SG`,
     'Airbnb':`https://www.airbnb.com.sg/rooms/${s.at}?check_in=${i}&check_out=${o}&adults=4`,
-    'Agoda':`https://www.agoda.com/en-sg/${s.at}.html?checkIn=${i}&los=${n}&rooms=${r}&adults=4&children=0&currency=SGD`}[s.name]};
+    'Agoda':`https://www.agoda.com/en-sg/${s.at}.html?checkIn=${i}&los=${n}&rooms=${r}&adults=4&children=0&currency=SGD`}[s.name]||s.at.replace('{in}',i).replace('{out}',o)};
   const mine=range(q[0].date,n),asked=range(...seen);
   return`<div class="aside beds"><h1>${BED}Stays in ${esc(D.bases[b].name)}</h1><b>${n} night${n>1?'s':''}, ${mine}</b></div>
   ${D.bases[b].stay?`<p class="say">${esc(D.bases[b].stay)}</p>`:''}
@@ -302,12 +304,20 @@ function info(){const P=D.prep,b=budget(UI.plan),tot=k=>b.reduce((s,x)=>s+x[k],0
  <details class="sec" style="margin-bottom:60px"><summary>Photo and map credits</summary><div class="more">${Object.entries(D.photos).map(([k,p])=>`<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.title)}, ${esc(p.by)}, ${esc(p.lic)}</a>`).join('')}<span>Photos of places: Google Maps contributors. Map data © OpenStreetMap contributors (ODbL), geoBoundaries, Natural Earth. Routes by OSRM.</span></div></details>`}
 
 /* ---------- map ---------- */
-let map,layer,plate,pins={},stops=null,roads={};
+let map,layer,plate,pins={},stops=null,roads={},drawn=null,streets=null,framed='';
+/* Up close the drawn map runs out of detail, so OpenStreetMap's streets take over from zoom 12.5. If they cannot load (offline, or a host that blocks them) the drawn map stays. */
+const STREET=13,lanes=()=>!!streets&&map.getZoom()>=STREET-.5;
+const snug=z=>z<STREET-.5||!streets?z:z<STREET?STREET-.75:Math.floor(z);
+function addStreets(){
+  let ok=0,bad=0;streets=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{pane:'streets',minZoom:STREET,maxNativeZoom:19,maxZoom:20}).addTo(map);
+  map.on('zoomend',()=>{map.options.zoomSnap=lanes()?1:.25});
+  streets.on('tileload',()=>ok++).on('tileerror',()=>{if(!ok&&++bad>3){streets.remove();streets=null;map.options.zoomSnap=.25;map.setMaxZoom(15);drawPins()}});
+}
 function initMap(){
   if(!window.L){$('#map').textContent='Map library did not load. Check your connection and refresh.';return}
-  map=L.map('map',{zoomControl:false,minZoom:6,maxZoom:15,zoomSnap:.25,attributionControl:true,scrollWheelZoom:true,maxBounds:[[-1.5,96],[9.5,108]]});
+  map=L.map('map',{zoomControl:false,minZoom:6,maxZoom:17,zoomSnap:.25,attributionControl:true,scrollWheelZoom:true,maxBounds:[[-1.5,96],[9.5,108]]});
   L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix(false).addAttribution('© OpenStreetMap contributors');
-  map.createPane('land').style.zIndex=200;map.createPane('roads').style.zIndex=300;
+  map.createPane('land').style.zIndex=200;map.createPane('roads').style.zIndex=300;map.createPane('streets').style.zIndex=350;
   const sv=L.svg({pane:'land',padding:.6}),rv=L.svg({pane:'roads',padding:.6});
   L.geoJSON({type:'FeatureCollection',features:G.land.nb},{pane:'land',renderer:sv,interactive:false,style:{className:'nbr'}}).addTo(map);
   L.geoJSON({type:'FeatureCollection',features:G.land.my},{pane:'land',renderer:sv,interactive:false,style:{className:'lnd'}}).addTo(map);
@@ -315,34 +325,38 @@ function initMap(){
   L.polyline(flip(G.roads.m),{pane:'roads',renderer:rv,interactive:false,className:'mw',weight:2.2}).addTo(map);
   const minor=L.polyline(flip([...G.roads.t,...G.roads.p,...G.roads.s]),{pane:'roads',renderer:rv,interactive:false,className:'mw2',weight:1.6});
   const z=()=>{map.getZoom()>=8.5?minor.addTo(map):minor.remove()};map.on('zoomend',z);
-  layer=L.layerGroup().addTo(map);plate=L.layerGroup().addTo(map);map.setView([4.2,101.8],7);z();map.on('zoomend',drawPins);
+  layer=L.layerGroup().addTo(map);plate=L.layerGroup().addTo(map);map.setView([4.2,101.8],7);z();map.on('moveend',drawPins);addStreets();
   new ResizeObserver(()=>map.invalidateSize()).observe($('#map'));
 }
+const frame=(pts,o,glide)=>{map.options.zoomSnap=.25;const B=L.latLngBounds(pts),pad=L.point(o.paddingTopLeft).add(o.paddingBottomRight),z=snug(Math.min(o.maxZoom,map.getBoundsZoom(B,false,pad)));
+  glide?map.flyToBounds(B,{...o,maxZoom:z,duration:.6}):map.fitBounds(B,{...o,maxZoom:z,animate:false})};
 const lab=(p,t,s,left)=>L.marker([p.lat,p.lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab${left?' l':''}${s==='town'?' town':''}" style="position:absolute;${left?'right:auto;left:-20px':'left:20px'};top:-9px">${esc(t)}${s&&s!=='town'?`<small>${esc(s)}</small>`:''}</div>`})});
-const path=(l,cls)=>{L.polyline(l.line,{className:'rt rt0',weight:7,interactive:false}).addTo(layer);
-  return L.polyline(l.line,{className:'rt '+cls,weight:4,dashArray:l.mode?'2 9':l.rough?'7 8':null}).addTo(layer).bindTooltip(`${esc(place(l.a).name)} to ${esc(place(l.b).name)}: ${dur(l.min)}${l.walk?'':', '+l.km+' km'}`,{sticky:true})};
-/* Day pins: stops that would overlap share one pin ("7·8"), and a name is drawn only where there is room for it. */
+const path=(l,cls)=>{const under=L.polyline(l.line,{className:'rt rt0',weight:7,interactive:false}).addTo(layer);
+  return Object.assign(L.polyline(l.line,{className:'rt '+cls,weight:4,dashArray:l.mode?'2 9':l.rough?'7 8':null}).addTo(layer).bindTooltip(`${esc(place(l.a).name)} to ${esc(place(l.b).name)}: ${dur(l.min)}${l.walk?'':', '+l.km+' km'}`,{sticky:true}),{under})};
+/* Day pins: stops that would overlap share one pin ("7·8"), and a name is drawn only where there is room for it.
+   With a stop picked (s.me), that stop has a pin to itself in its own colour and every other pin and name goes grey. */
 const pen=document.createElement('canvas').getContext('2d');const wide=t=>{pen.font='600 13px Barlow,sans-serif';return pen.measureText(t).width};
 const join=n=>{const R=[];n.forEach(x=>{const r=R.at(-1);r&&x===r.at(-1)+1?r.push(x):R.push([x])});return R.map(r=>r.length>2?r[0]+'–'+r.at(-1):r.join('·')).join('·')}; // 2–6·8–10
 function drawPins(){
   plate.clearLayers();pins={};if(!stops)return;
   const C=[],box=[],Z=map.getSize(),hit=r=>box.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]),out=r=>r[0]<4||r[2]>Z.x-4||r[1]<4||r[3]>Z.y-14;
-  stops.forEach(s=>{const q=map.latLngToContainerPoint([s.lat,s.lng]),c=C.find(c=>Math.hypot(c.q.x-q.x,c.q.y-q.y)<27);c?c.L.push(s):C.push({q,L:[s]})});
+  stops.forEach(s=>{const q=map.latLngToContainerPoint([s.lat,s.lng]),c=!s.me&&C.find(c=>!c.me&&Math.hypot(c.q.x-q.x,c.q.y-q.y)<27);c?c.L.push(s):C.push({q,L:[s],me:s.me})});
+  const one=C.some(c=>c.me);
   const size=c=>{const n=c.L.filter(s=>s.n).map(s=>s.n).sort((a,b)=>a-b),bed=c.L.find(s=>s.ico)?.ico,t=join(n),some=c.L.some(s=>s.fest);c.fest=some&&c.L.every(s=>!s.n||s.fest);c.t=[bed,t,some&&!c.fest&&`<i>${LANT}</i>`].filter(Boolean).join(' ');c.w=c.t?Math.max(c.fest?32:26,wide(t)+(c.fest?20:14)+(bed&&t?19:0)+(some&&!c.fest?21:0)):14};
   C.forEach(size);
-  for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];if(Math.abs(a.q.x-b.q.x)<(a.w+b.w)/2&&Math.abs(a.q.y-b.q.y)<22){const[k,g]=a.L.length<b.L.length?[b,a]:[a,b];k.L.push(...g.L);size(k);C.splice(C.indexOf(g),1);i=-1;break}} // a wide pin takes in any pin it would cover
+  for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];if(!a.me&&!b.me&&Math.abs(a.q.x-b.q.x)<(a.w+b.w)/2&&Math.abs(a.q.y-b.q.y)<22){const[k,g]=a.L.length<b.L.length?[b,a]:[a,b];k.L.push(...g.L);size(k);C.splice(C.indexOf(g),1);i=-1;break}} // a wide pin takes in any pin it would cover
   C.forEach(c=>box.push([c.q.x-c.w/2,c.q.y-13,c.q.x+c.w/2,c.q.y+13]));
-  C.forEach(c=>{const a=c.L[0],cls='pin'+(c.fest?' fest':!c.t?' dot':c.L.every(s=>!s.n)?' bed':'');
-    const m=L.marker([a.lat,a.lng],{zIndexOffset:500,icon:L.divIcon({className:cls,iconSize:[c.w,c.fest?24:c.t?26:14],html:c.t})}).addTo(plate).bindTooltip(c.L.map(s=>(s.n?s.n+'. ':s.ico?s.ico+' ':'')+esc(s.full)+(s.fest?' '+LANT:'')).join('<br>'));
+  C.forEach(c=>{const a=c.L[0],cls='pin'+(c.fest?' fest':!c.t?' dot':c.L.every(s=>!s.n)?' bed':'')+(one&&!c.me?' off':'');
+    const m=L.marker([a.lat,a.lng],{zIndexOffset:c.me?900:500,icon:L.divIcon({className:cls,iconSize:[c.w,c.fest?24:c.t?26:14],html:c.t})}).addTo(plate).bindTooltip(c.L.map(s=>(s.n?s.n+'. ':s.ico?s.ico+' ':'')+esc(s.full)+(s.fest?' '+LANT:'')).join('<br>'));
     const f=c.L.find(s=>s.n)||c.L.find(s=>s.dot);if(f)m.on('click',()=>{pick(f.i);$(`.it[data-n="${f.i}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})});
     c.L.forEach(s=>{if(s.i!=null)pins[s.i]=m})});
-  const write=(lat,lng,q,w0,t,town)=>{const w=wide(t)+4,h=17,at=[[q.x+w0/2+5,q.y-8],[q.x-w0/2-5-w,q.y-8],[q.x-w/2,q.y+15],[q.x-w/2,q.y-31]].slice(0,town?1:4).find(p=>{const r=[p[0],p[1],p[0]+w,p[1]+h];return!hit(r)&&!out(r)});if(!at)return;
-    box.push([at[0],at[1],at[0]+w,at[1]+h]);L.marker([lat,lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab${town?' town':''}" style="position:absolute;left:${at[0]-q.x}px;top:${at[1]-q.y}px">${esc(t)}</div>`})}).addTo(plate)};
-  C.forEach(c=>{const n=[...new Set(c.L.map(s=>s.name).filter(Boolean))];for(const t of[n.join(', '),n[0]&&n.length>1?n[0]+' +'+(n.length-1):'']){if(!t||t.length>34)continue;const k=box.length;write(c.L[0].lat,c.L[0].lng,c.q,c.w,t);if(box.length>k)break}});
-  D.towns.forEach(t=>{const q=map.latLngToContainerPoint([t[1],t[2]]);write(t[1],t[2],q,0,t[0],true)});
+  const write=(lat,lng,q,w0,t,town,off)=>{const w=wide(t)+4,h=17,at=[[q.x+w0/2+5,q.y-8],[q.x-w0/2-5-w,q.y-8],[q.x-w/2,q.y+15],[q.x-w/2,q.y-31]].slice(0,town?1:4).find(p=>{const r=[p[0],p[1],p[0]+w,p[1]+h];return!hit(r)&&!out(r)});if(!at)return;
+    box.push([at[0],at[1],at[0]+w,at[1]+h]);L.marker([lat,lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab${town?' town':off?' off':''}" style="position:absolute;left:${at[0]-q.x}px;top:${at[1]-q.y}px">${esc(t)}</div>`})}).addTo(plate)};
+  [...C].sort((a,b)=>!!b.me-!!a.me).forEach(c=>{const n=[...new Set(c.L.map(s=>s.name).filter(Boolean))];for(const t of[n.join(', '),n[0]&&n.length>1?n[0]+' +'+(n.length-1):'']){if(!t||t.length>34)continue;const k=box.length;write(c.L[0].lat,c.L[0].lng,c.q,c.w,t,0,one&&!c.me);if(box.length>k)break}});
+  if(!lanes())D.towns.forEach(t=>{const q=map.latLngToContainerPoint([t[1],t[2]]);write(t[1],t[2],q,0,t[0],true)});
 }
 function drawMap(days,W){
-  if(!map)return;layer.clearLayers();stops=null;let B=[];
+  if(!map)return;layer.clearLayers();stops=null;drawn=null;framed='';let B=[];
   const d=days.find(x=>x.date===UI.day);
   if(!d){
     W.forEach((w,i)=>w.legs.forEach(l=>{if(l.walk||(l.km<9&&!l.mode))return;path(l,'rt1').on('click',()=>go(days[i].date));B.push(...l.line)}));
@@ -352,24 +366,54 @@ function drawMap(days,W){
       const left=p.side==='l';L.marker([p.lat,p.lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab${left?' l':''}" style="position:absolute;left:${left?-z/2-8:z/2+8}px;top:-17px">${esc(p.short||p.name)}<small>${x.length>1?`${dt(x[0].date).n}–${dt(x.at(-1).date).n+1} Feb`:nice(x[0].date)}</small></div>`})}).addTo(layer);B.push([p.lat,p.lng])});
     if(innerWidth>=900)lab({lat:place('sg').lat-.24,lng:place('sg').lng-.35},'Singapore','town').addTo(layer);B.push([place('sg').lat,place('sg').lng]);
   }else{
-    const w=W[days.indexOf(d)];
-    roads={};w.legs.forEach(l=>{roads[l.a+'|'+l.b]=[path(l,'rt1'),l.walk||l.mode||l.km<35?'on':l.r<=2?'g':l.r===3?'m':'b'];B.push(...l.line)});
-    const f=place(d.from),home=p=>({lat:p.lat,lng:p.lng,name:p.short||p.name,full:p.name,ico:p===place('sg')?'⌂':BED});stops=[home(f)];B.push([f.lat,f.lng]);
-    if(d.base&&d.base!==d.from){const p=D.bases[d.base];stops.push(home(p));B.push([p.lat,p.lng])}
+    const w=W[days.indexOf(d)];drawn={d,w,B};
+    roads={};w.legs.forEach(l=>{roads[l.a+'|'+l.b]=[l.pl=path(l,'rt1'),l.walk||l.mode||l.km<35?'on':l.r<=2?'g':l.r===3?'m':'b'];B.push(...l.line)});
+    const f=place(d.from),home=(p,k)=>({k,lat:p.lat,lng:p.lng,name:p.short||p.name,full:p.name,ico:p===place('sg')?'⌂':BED});stops=[home(f,d.from)];B.push([f.lat,f.lng]);
+    if(d.base&&d.base!==d.from){const p=D.bases[d.base];stops.push(home(p,d.base));B.push([p.lat,p.lng])}
     let n=0;w.rows.forEach(r=>{if(r.it.p==='@base')return;const dot=errand(r.it,r.id);if(!dot)n++;const p=place(r.id);if(!p.lat)return;stops.push({n:dot?0:n,dot,i:r.i,lat:p.lat,lng:p.lng,fest:r.it.fest,name:(r.it.s||p.s||titleOf(r.it,d)).split('|')[0],full:titleOf(r.it,d)});B.push([p.lat,p.lng])});
   }
   if(B.length&&!d)D.towns.forEach(t=>{if(days.some(x=>x.base&&crow(D.bases[x.base],{lat:t[1],lng:t[2]})<(innerWidth<900?100:30)))return;lab({lat:t[1],lng:t[2]},t[0],'town').addTo(layer)});
-  map.invalidateSize();if(B.length)map.fitBounds(L.latLngBounds(B),{paddingTopLeft:d?[46,46]:[96,40],paddingBottomRight:d?[60,46]:innerWidth<900?[92,56]:[112,34],maxZoom:13.5,animate:false});
+  map.invalidateSize();if(B.length)frame(B,{paddingTopLeft:d?[46,46]:[96,40],paddingBottomRight:d?[60,46]:innerWidth<900?[92,56]:[112,34],maxZoom:13.5});
   drawPins();
 }
 
 /* ---------- one stop, up close ---------- */
-/* Picking a stop swaps the route map for its photos, what to know, and Google's own map with live rating and reviews.
-   claude.ai blocks other sites' frames, so there the built-in map zooms to the pin instead. */
+/* Picking a stop puts its photo and what to know above the day's route map, and the map stays on the route: that stop's pin and the two
+   trips around it keep their colour, everything else goes grey. The strip between them is the same slice in words: the stop before, the trip,
+   this stop, the trip, the stop after. A stay still shows Google's own map of the hotel; claude.ai blocks that frame, so there the built-in map zooms to it. */
 let frames=!window.claude;
 addEventListener('securitypolicyviolation',e=>{if(/frame|child/.test(e.effectiveDirective||e.violatedDirective)){frames=false;$('#gmap').innerHTML='';zoomTo()}});
 const picked=()=>{const d=curDay();if(UI.view==='stays')return d?.base&&innerWidth>900?{d,it:{p:'@base'},id:d.base,stay:hotelPick(d.base).id,t:hotelPick(d.base).name}:null;if(!d||UI.sel==null)return null;let r=d.items[UI.sel];if(r&&UI.alt){const o=r.was||r;d.items[UI.sel]=r=UI.alt===o.p?o:swap(o,UI.alt)}return r?{d,it:r,id:r.p==='@base'?d.base:r.p,t:titleOf(r,d)}:UI.sel===d.items.length&&d.base?{d,it:{p:'@base'},id:d.base,t:'Sleep at '+hotelPick(d.base).name}:null};
 const zoomTo=()=>{const x=picked(),p=x&&place(x.id);if(!map||!p?.lat)return;map.invalidateSize();map.setView([p.lat,p.lng],14,{animate:false});drawPins()};
+/* Close-up: this stop with the one before and the one after, each when it is a short hop away (under 25 km). A long drive runs off the edge instead, unless the stop stands alone on the road. */
+function slice(){const{d,w}=drawn,end=d.base||(d.date===D.home?'sg':null),at=p=>place(p.id);
+  const P=[{id:d.from},...w.rows.filter(r=>place(r.id).lat).map(r=>({id:r.id,i:r.i})),...(end?[{id:end,i:w.rows.length}]:[])],j=P.findIndex(p=>p.i===UI.sel),n=P.length-1;
+  if(j<0)return null;
+  let a=j&&crow(at(P[j-1]),at(P[j]))<25?j-1:j,z=j<n&&crow(at(P[j]),at(P[j+1]))<25?j+1:j;if(a===z){a=Math.max(0,j-1);z=Math.min(n,j+1)}
+  const ids=new Set(P.slice(a,z+1).map(p=>p.id));
+  return{key:a+'-'+z,all:!a&&z===n,pts:[...P.slice(a,z+1).map(p=>[at(p).lat,at(p).lng]),...w.legs.filter(l=>ids.has(l.a)&&ids.has(l.b)).flatMap(l=>l.line)]}}
+/* The map opens on the whole day, as it was before the stop was picked, so only the colours change. glide = it was already on a stop of this day:
+   it then moves only when it must, so stepping through the day keeps the map still, and in close-up it travels along the route. */
+function focus(glide){
+  if(!map||!drawn)return;const{d,w}=drawn,i=UI.sel,r=w.rows[i],bed=!r||r.it.p==='@base',near=r?[r.leg,(w.rows[i+1]||w.end).leg]:[w.end.leg];
+  w.legs.forEach(l=>{const on=near.includes(l),e=l.pl.getElement();if(!e)return;e.classList.toggle('near',on);e.classList.toggle('dim',!on);if(on){l.pl.under.bringToFront();l.pl.bringToFront()}});
+  stops.forEach(s=>s.me=bed?!!s.ico&&s.k===d.base:s.i===i);
+  map.invalidateSize();
+  const me=stops.find(s=>s.me),S=slice(),tight=UI.near&&S&&!S.all,key=d.date+(tight?S.key:'all')+map.getSize(),fit=$('#fit');
+  fit.hidden=!S||S.all;$$('button',fit).forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.fit===!!UI.near));
+  if(key!==framed||!me||!map.getBounds().pad(-.08).contains([me.lat,me.lng])){
+    frame(tight?S.pts:drawn.B,{paddingTopLeft:[46,46],paddingBottomRight:[60,46],maxZoom:tight?streets?16:15:13.5},glide&&framed&&!matchMedia('(prefers-reduced-motion:reduce)').matches);framed=key}
+  drawPins();
+}
+function hop(x,w){const d=x.d,R=w.rows,i=UI.sel;let n=0;const N=R.map(r=>errand(r.it,r.id)?0:++n),bed=t=>`<b class="n bed">${t}</b>`;
+  const at=j=>{const r=R[j];
+    if(r)return{i:j,pin:r.it.p==='@base'?bed(BED):N[j]?`<b class="n${r.it.fest?' fest':''}">${N[j]}</b>`:'<b class="n pt"></b>',t:(r.it.s||place(r.id).s||titleOf(r.it,d)).split('|')[0],full:titleOf(r.it,d)};
+    if(j<0)return d.from==='sg'?{pin:bed('⌂'),t:'Home'}:{pin:bed(BED),t:'Hotel'};
+    return j>R.length?null:d.base?{i:j,pin:bed(BED),t:'Hotel',full:'Sleep at '+hotelPick(d.base).name}:d.date===D.home?{pin:bed('⌂'),t:'Home'}:null};
+  const trip=l=>l?`<em>${VEH[l.mode||(l.walk?'walk':'drive')]}${dur(l.min)}</em>`:'<em class="nil"></em>';
+  const to=(e,k)=>{if(!e)return'<span class="to"></span>';const a=`<i>${k<0?'‹':'›'}</i>`,t=`<span>${esc(e.t)}</span>`,h=k<0?a+t+e.pin:e.pin+t+a;
+    return e.i==null?`<span class="to">${k<0?t+e.pin:e.pin+t}</span>`:`<button class="to" data-pick="${e.i}" data-hop="${k}" title="${esc(e.full)}" aria-label="${k<0?'Stop before':'Stop after'}: ${esc(e.full)}">${h}</button>`};
+  return`<nav class="hop" aria-label="The stops before and after">${to(at(i-1),-1)}${trip(i<R.length?R[i].leg:w.end.leg)}${at(i).pin}${i<R.length?trip((R[i+1]||w.end).leg):''}${to(at(i+1),1)}</nav>`}
 function pick(i){const h='#feb-'+(+UI.day.slice(3))+(i==null?'':'-'+i);if(location.hash===h)return;UI.sel==null&&i!=null?location.hash=h:location.replace(h)}
 const drop=()=>{if(UI.sel!=null){pick(null);UI.sel=null}};
 let panel='',alted=false;
@@ -384,20 +428,23 @@ function paint(){
   const x=picked(),key=x?x.stay||UI.day+x.id+UI.sel:'',box=$('.mapbox'),was=panel;
   $$('.it[data-n]').forEach(e=>e.toggleAttribute('data-on',!!x&&+e.dataset.n===UI.sel));
   const up=!!x&&!x.stay;box.classList.toggle('sel',up);document.body.classList.toggle('sheet',up);
-  if(key===panel)return;panel=key;$('#spot').hidden=!x;$('#gmap').innerHTML='';
+  if(key===panel)return;panel=key;$('#spot').hidden=!x;$('#gmap').innerHTML='';$('#fit').hidden=true;
+  const glide=up&&was&&was!=='-',hopped=$('.hop :focus')?.dataset.hop;
   const show=(d)=>{const L=planDays(UI.plan),i=L.findIndex(y=>y.date===UI.day);if(d)L[i]=d;drawMap(L,L.map(walkDay))};
   if(!x){if(was&&map)show();alted=false;return}
-  if(!x.stay&&map&&(UI.alt||alted)){show(x.d);alted=!!UI.alt}
+  let redrawn=!drawn;if(!x.stay&&map&&(UI.alt||alted)){show(x.d);alted=!!UI.alt;redrawn=true}
   const s=spot(x.id),h=s.h,p=place(x.id),L=h?[x.it.img,...s.photos].filter(Boolean):shots(x.id,x.it);
   const sleep=h&&UI.sel===x.d.items.length,what=sleep?h.why:aboutOf(x.it),open=h?'':x.it.open??p.open,ask=h?'':sure(p,x.it);
-  const row=sleep?null:walkDay(x.d).rows[UI.sel],when=row?[['When',`${hm(row.start)}, ${dur(row.it.m)}`]]:[];
+  const W=x.stay?null:walkDay(x.d),row=sleep?null:W?.rows[UI.sel],when=row?[['When',`${hm(row.start)}, ${dur(row.it.m)}`]]:[];
   const now=x.stay?null:curDay().items[UI.sel],dif=now?swapped(x):{facts:[],warn:[]},note=[...dif.warn,h?sleep&&h.watch:x.it.note].filter(Boolean),facts=when.concat(h?sleep?[['Price',esc(nightly(h))],['Rooms',esc(h.setup)],['Parking',esc(h.parking||'')]]:[]
     :[['Cost',esc(x.it.cost??p.cost??'')],['Vegetarian',p.vegSay&&esc(p.vegSay)],['Open',(open?tl(open):'')+(ask?`${open?'<br>':''}<span class="ask">${ask}</span>`:'')],['On foot',{hard:'Hard on the knees',moderate:'Some walking or steps'}[p.effort]],['Nearest city',p.min_core>=45&&p.min_core+' min away'],['Phone',s.tel&&!ask.includes(s.tel)&&`<a href="${dial(s.tel)}">${esc(s.tel)}</a>`],...dif.facts]).filter(f=>f[1]);
-  $('#spot').innerHTML=`${x.stay?'':`<header><button class="btn" data-unpick aria-label="Back to the day">← <span class="lg">Route</span><span class="sm">Back</span></button><h2>${esc(x.t)}</h2>${now&&now.p!==x.it.p?`<button class="btn" data-eat="${x.id}">Eat here instead</button>`:''}</header>${eats(x)}`}
+  $('#spot').innerHTML=`${x.stay?'':`<header><button class="btn" data-unpick aria-label="Back to the day" title="Close (Esc)"><span class="lg">✕</span><span class="sm">← Back</span></button><h2>${esc(x.t)}</h2>${now&&now.p!==x.it.p?`<button class="btn" data-eat="${x.id}">Eat here instead</button>`:''}</header>${eats(x)}`}
   ${L.length?`<div class="gal" tabindex="0" aria-label="Photos">${L.map(k=>{const c=credit(k);return c?`<button data-zoom="${k}">${img(k,c.title)}${isG(k)?'':`<span>${esc(c.title)}${c.like?' (similar)':''}</span>`}</button>`:`<figure>${shot(k)}</figure>`}).join('')}</div>`:''}
-  ${x.stay?'':`<div class="know"><p class="who"><b>${esc(s.name)}</b><a href="${gurl(s)}" target="_blank" rel="noopener">${stars(s)} <u>Google reviews ↗</u></a></p>${what?`<p${h||errand(x.it,x.id)||now?.p!==x.it.p?'':' class="sm"'}>${tl(what)}</p>`:''}${note.map(t=>`<p class="do">${tl(t)}</p>`).join('')}${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v.replace(/(\d\w*)–(\d)/g,'$1\u2060–\u2060$2')}</dd></div>`).join('')}</dl>`:''}${!h&&(x.it.tip??p.tip)?`<p>${tl(x.it.tip??p.tip)}</p>`:''}${!h&&p.source?`<p><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(new URL(p.source).hostname.replace(/^www\./,''))} ↗</a></p>`:''}</div>`}`;
-  if(frames&&navigator.onLine){const f=document.createElement('iframe');f.title=s.name+' on Google Maps';f.src=gmap(s);f.allowFullscreen=true;f.onload=()=>f.classList.add('on');$('#gmap').append(f)}
-  zoomTo();if(innerWidth<=900)$('#spot [data-unpick]')?.focus({preventScroll:true});
+  ${x.stay?'':`<div class="know"><p class="who"><b>${esc(s.name)}</b><a href="${gurl(s)}" target="_blank" rel="noopener">${stars(s)} <u>Google reviews ↗</u></a></p>${what?`<p${h||errand(x.it,x.id)||now?.p!==x.it.p?'':' class="sm"'}>${tl(what)}</p>`:''}${note.map(t=>`<p class="do">${tl(t)}</p>`).join('')}${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v.replace(/(\d\w*)–(\d)/g,'$1\u2060–\u2060$2')}</dd></div>`).join('')}</dl>`:''}${!h&&(x.it.tip??p.tip)?`<p>${tl(x.it.tip??p.tip)}</p>`:''}${!h&&p.source?`<p><a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(new URL(p.source).hostname.replace(/^www\./,''))} ↗</a></p>`:''}</div>`}${x.stay?'':hop(x,W)}`;
+  if(x.stay&&frames&&navigator.onLine){const f=document.createElement('iframe');f.title=s.name+' on Google Maps';f.src=gmap(s);f.allowFullscreen=true;f.onload=()=>f.classList.add('on');$('#gmap').append(f)}
+  if(x.stay)return zoomTo();
+  focus(glide&&!redrawn);if(glide)$(`.it[data-n="${UI.sel}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const b=hopped&&$(`.hop [data-hop="${hopped}"]`)||(hopped||innerWidth<=900)&&$('#spot [data-unpick]');if(b)b.focus({preventScroll:true});
 }
 
 /* ---------- draw + events ---------- */
@@ -431,6 +478,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t){const r=e.target.closest('.it[data-n]');if(r&&!String(getSelection()))pick(+r.dataset.n);return}const s=t.dataset;
   if(s.pick)+s.pick===UI.sel?unpick():pick(+s.pick);
   else if('unpick' in s)unpick();
+  else if(s.fit){UI.near=!!+s.fit;focus(1)}
   else if(s.see){UI.alt=s.see;const y=$('.mapbox').scrollTop;paint();$('.mapbox').scrollTop=y;$(`[data-see="${s.see}"]`)?.focus({preventScroll:true})}
   else if(s.eat){const now=curDay().items[UI.sel],o=now.was||now,k=UI.day+'~'+o.p,y=scrollY;mark();S.food??={};if(s.eat===o.p)delete S.food[k];else S.food[k]=s.eat;UI.alt=null;touch();draw();scrollTo(0,y);$(`[data-see="${s.eat}"]`)?.focus({preventScroll:true});toast('Changed to '+place(s.eat).name.split(',')[0])}
   else if('all' in s){e.preventDefault();go(null)}
@@ -452,10 +500,12 @@ document.addEventListener('toggle',e=>{const k=e.target.dataset?.legs;if(k)k.spl
 const hot=(e,on)=>{const r=e.target.closest?.('.it[data-n]');if(r)pins[r.dataset.n]?.getElement()?.classList.toggle('hot',on)};
 document.addEventListener('mouseover',e=>hot(e,true));document.addEventListener('mouseout',e=>hot(e,false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.sel!=null&&!$('#zoom').open)return unpick();if(e.target.matches?.('input,select')||!UI.day||!$('#pin').offsetHeight||$('#zoom').open)return;const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;
+  if(UI.sel!=null){const d=curDay(),j=UI.sel+k;if(d&&j>=0&&j<d.items.length+!!d.base)pick(j);return} // with a stop open the arrows step along the day
   const L=planDays(UI.plan),i=L.findIndex(d=>d.date===UI.day);let j=i+k;if(UI.view==='stays')while(L[j]?.base===L[i].base)j+=k;if(L[j]&&(UI.view==='trip'||L[j].base))go(L[j].date,UI.view==='stays'?'#stay-':'#feb-')});
 addEventListener('claude:export',()=>{});
 window.claude?.hot?.snapshot?.(()=>({plan:UI.plan,y:scrollY}));
 new ResizeObserver(()=>document.documentElement.style.setProperty('--pin',$('#pin').offsetHeight+'px')).observe($('#pin'));
+const cut=()=>document.documentElement.style.setProperty('--cut',Math.max(0,$('.top').offsetHeight-scrollY)+'px');addEventListener('scroll',cut,{passive:true});addEventListener('resize',cut);cut();
 matchMedia('(max-width:900px)').addEventListener('change',()=>draw());document.fonts?.ready.then(()=>{if(map)drawPins()});
 const boot=h=>{if(h?.plan)UI.plan=h.plan;initMap();route0();if(h?.y)scrollTo(0,h.y)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);

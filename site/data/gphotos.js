@@ -1,6 +1,27 @@
 /* The cover photo of each activity's Google Maps listing (same place as its cid in places.js), collected on 21 Dec 2026. Shown straight from Google, not copied here.
    An activity listed here shows only this photo. Empty or missing = our own photos from places.js, which also step in if Google's stops loading. #p at the end = crop around the face, not the middle. */
 Object.assign(window.TRIP??={}, {gpics:{
+/* Yong Peng on the way up, added 24 Dec 2026 */
+'yong-peng-atap':'grass-cs/AL4_8WhlaoARpnd0BW--OJVWXYsUfNGa6ple-0BE0ww90jmcGQMdVn6JSENceYc57BgQuG34kmifx-LIkKVsOhZUCNNEdQa-2fthBU55mj8tbGBliaky8N3tR1enQzKtELMHRzZKllp7',
+'fortune-dragon':'grass-cs/AL4_8WhIT7fdMfL77bfaNAmnb4M19AUe88WyrBCUckz4Pb1AEjqL7_haPuD84mSvhX2OyHLdsbohxD8Wn8WR8NJePfxHJXSq677r4vWn4cg6pkJ75eUoUmvcgj3zooem3n4p0ngNAnvs',
+/* New Year's Eve in KL without the Sky Mirror, added 24 Dec 2026 */
+'royal-selangor':'grass-cs/AL4_8Wh1I-XRb8yeQ4Icul7GG7P6R840ije4YKCTmmRRbINTZw0Udcbi5zRg6evNYKslG9T36c6ayThEeDozWJoEfUp4U26Jf6DXANZEQWVMFP7bd6H6bx0mdFYLjVfREq7yzsVHpCo',
+'pavilion-kl':'grass-cs/AL4_8Wib94EH5qifdTycloTBhW7N2udM6TqcL8m4G0tSu5QbxxudlwRkwzsO4SkOX9ox8cOOk3ue_GeVx6JTEA0TcfAL7IAcRzFJaPc105e6lwsmOGncHNIVw6c0Wfdd62xaUBUyP3yPVblQLFE',
+'exchange-trx':'grass-cs/AL4_8Wg6h8qUi7pmlIIqxLgHHdUvJsBON0pzmWGpfJS44V7BOOhWnsyI65q84zGX8IdayOPF85rR2KqNsDiIAvmt51Ym75P7v9k89V4ba_8qdXWX4ghNtbCNCL8oDtD1V-2FkuPVY6gU3cHTAlVe',
+/* Small towns between Penang and KKB, and their other places to eat, added 24 Dec 2026 */
+'sayong-pottery':'grass-cs/AL4_8Wio8OctaeZtRPeThIzgnUl_MzQiw5XDUamAqVqeP9zFftxpovlw8BAkROwt3Jm3aL--xz4mVp5cu8w8m6P-OmFjom6U5c9NGs_aZv5sOaTtLqkfww67Ve9V7VxkkCtI3iB7IhqzqHDR8G6m',
+'victoria-bridge':'grass-cs/AL4_8Whyw-2V0azaqkmFmwt0JAhXBJaiuHO4kzJsu6xkPRz0_n3joyiRDtoNz-M1qRop0vwjCFHPbtUtPfUGBDXZE4rPoMQt3bDKwHS3y9R7IGS7bQGsDz9_CbbAVNY-CP6Ta3SV54pv2Q',
+'tualang-prawns':'grass-cs/AL4_8WivSu89_c724kUGzJ2IyUqdQ1YydvzLr0lBCaYu2hEPpLZ-OILpY5ulduweuOmuRz7rrpbfGE9qpNvIOO_dqjm2_q-DZnja-XmPimPh_VAG7G_YSs-__Dtm-IalNuVcpb3qrmGuGXJdDKE',
+'tt5-dredge':'grass-cs/AL4_8WhZTur34VYo2i4X716HfYX3iRJJ3VCP_heuedgxa4F3VOED354QiExB4RZrwY7nxW_HOk9DRsPaO-tZ-MztnIlAomusuHiYft8yAlDfB_geekILVE6csUJN1wXfJ1sJT6aAhAQe',
+'papan-town':'grass-cs/AL4_8Wj21FYJvfKXJoHgUMrmNeYwePk8vdB0iohzHSxWY5hMQafQZhZtBGffV8zgawvRCy3siyuUs2o2mkbFxqyIqWrJn5Ao02L4SVbaUGxUYzQgJ8A-LUPl-BM-1fCsLtcfmUqrWGS5CQ',
+'gopeng-dinner':'grass-cs/AL4_8Wh-LJQX6GJFjCF39h_2hSXFREKu77MCoJFwtS27tVY7edhc4joI-aT_f_JmA11gtDZAiQmJL1zYawaZmhDfL8xzT25JVINGgUVB9xaEgMyhZU8vpLd0s7WbMtcGkA-LRtriHRpyQU8BY8fx',
+'gua-kandu':'grass-cs/AL4_8WjNVcKBivNzZgfoVeduroQTy8mEDII8wN0Wxek4vfTYip3hJfKkFVEA9V6SkW2XWs7tD3upiEiS-xbl62MSDzK1Ciox_6eooTcxuNoRKZY1_-WA64L9r2vKJNIjq6148oAl_L-RFw',
+'kampar-claypot':'grass-cs/AL4_8WhjjBjSo31X2SpVWDv1ip38cvqmH7cu8cI212XI5ez2U0oNnwj5KBa-Kc-LBk3SLOAZHDl1ddNOhWTJsk-ec97Nnf9Fx_K2zcCNyyyiIQiDoCdbEQe6j3QfmfwGWFq58AefJp8Q',
+'sungai-klah':'grass-cs/AL4_8Wiv0F6VaNfGX93ePun0cgLxqYubrp5Qytd2dtk-FxATKyCOGP_PFso-mUL8DRd0F3vvce8G3YaAxa4LFMwedM9t_R95MoumD8k2pvMZgVgSgB3KpwMI4AQcGLxTtpCDI0Y5Crux7Q',
+'bg-jin-bao-zai':'grass-cs/AL4_8WjYaO9DVHajAkEcOafFapFSsal4LEEumVVOQ8odHPc8j89cU6-t4FPvbr_X4nBa4KnQa31C5PdA85hh0JYh4f23ylfH0Bd1JxIW24STarhQ-ryMjj1HCsEBMxaDdzkKDJWL7w1C',
+'tt-luen-fong':'grass-cs/AL4_8WgHf973inSlrdJY0bckjlPj13o2ADzFE8LuiyI7oITBbOto-wduPq8wz7Hr-Mud3EKSDvtJwd5GpRj9Ke4Z2aOGyRwctmBB_tw4MMn1IJdG-enQw_1B7ct7q9paGMW8Jb9F0gaU',
+'kp-vegan-life':'grass-cs/AL4_8WhOtwwZOPmpdd3TY_bsUQ58-oZc93revwQDnMAcMNlSIK5PoXbVpLJ2KV1vV4-QcPWE0nCOZ0jMdMWDWsDFM3sSdffvNhauzrmc-ht2CYU41qt-YygPe1XKWLOIYz6BOubnVHPVu_ZP8hU',
+'gp-heritage-town':'grass-cs/AL4_8Wi6AO0pINlf505Sl-9I57wBh37carxVO-HmqjSpVdSkl-rOLH-LezoSDkIqf_HjZTIz8LU_dmGGZEBl4-F7S-3T8D-wPIs0jBAHfhq7YK8gzZq3bbZfhjSG3664gRQp5gObsH3d',
 /* Penang, added 23 Dec 2026 */
 'george-town-lunch':'grass-cs/AL4_8WhHR5yTgZULp-_jQMo7PaVxZIqZVqSNpTnfW25qpPtqwJaH_F-iaItwJ1yXC7mFbwLbgd0QkC4A9KkplPOCGeKMdaHtX-LoVPk7py5KcqtZyswB6o2t7DbEcUTkwOaytK1VB60EAroRER9V',
 'khoo-kongsi':'grass-cs/AL4_8WjZ33jL0SVWbsSbUtf53_6DwrMm7rW45zrTfUC_gd583Puplc-S1KKMdwmnXqc3T0ihcHiduoKpiIjCF1Avy7HARBKeyrpQtXBppS4-UcbJ2R-7D1eOlQ_Wvmnjyt0lCLkBLslV',
@@ -30,7 +51,6 @@ Object.assign(window.TRIP??={}, {gpics:{
 'melaka-river-cruise':'gps-cs-s/ALf8eb4PQNXxPckRzpPYOstYF0jYyfiGV8CupfI0weKPdBX89bqR2ftngAMrbsRBCjUoljsiF7hq4KOCU9Kdpv3OovolQH0SW4PVE5DtBSUFzrKccgtpPALBnxd0D6Ny-wBvkz4rzL349IteC-N3',
 'cheng-hoon-teng':'gps-cs-s/ALf8eb7HDlw_2dZx9Xg-kLejl17E212SMCeZRxt7HsRUW9QMbaMFQe78tvQTVp-6SiGjMIJk5XX5dWtBtoVSa-owLkbyREAMVi7PwaxZYTxtHSlLblZINpyrfPQypqppAowIZ2B3jSLG',
 'jonker-walk-cny':'grass-cs/AL4_8WiykT5VuV9ORxsODPN0VLyK2ujUHvmy1IhX1uaezB_No8LjRGIY4wOX1l-AfNXeoYoLebeyB__8lcvX_FZMLsp-cnSCw-ZcMsPSwe0xUnZhxOcKj6FX_Ov8T25afs6KbMR-z_XTdOmPIDI',
-'sky-mirror':'gps-cs-s/ALf8eb75GppJLWxTKaIKSu0CikYCDONZPK7kEnNRiKmTuFS-H9QOeNeiDBDr6DyzCqowXsW6QSDAWSsDx2lqteUjG5R_xOcIZ9s-MOJGRE0rvqcyvzOolifWl3qBaTnapZdHDEedsfcBv6zE3P44',
 'sekinchan-lunch':'grass-cs/AL4_8Wgy1BJ2sdy4ZMKC_LROxcAQ3rWofnzhQu-7c1g73OACg9tGUSQwlyXSYLllGNk45CCLb_N0JYZcFDb4ybELraupZZ5vftB3T2Hcs4FwFiBAabhbA3Ajms-kTilWTN9fxBjwtS71i9EXNRo',
 'teluk-intan-tower':'gps-cs-s/ALf8eb7jCYbOpCqeoNsKunkyYRrgnyaBepvlhPJIHJ93aFzrY_7c-bpjlAzs3oA4yRKxHuFwsins1J7ToDVQ3fShK9BHFr9i9P751nY2frVUKzhFTu6bA04lDLudQkgb1qopYimDOQ3_LPKuo2nd',
 'taiping-new-bee-guan':'grass-cs/AL4_8WhLbd6PrEM5fQv_rUCufFQyQaHd4SGOZn9Bb0VKfOLeLxCwPue7Nq21kadlfIaFv-GTFoLtIWAO8t_m4WYDPNA1NUyrlgkKc91vhZs2VrMzc1rrtPPgurW8c8yGQgV8HtCIXbkpyQ',
@@ -88,6 +108,14 @@ Object.assign(window.TRIP??={}, {gpics:{
 'muar-otak-cheng-boi':'gps-cs-s/ALf8eb4OD4PpqWqYwkPic71oNEOlE0HTe3RuHgpOhJnNoHv-3fdDvuD_k4UBsmOooeLOw5oeOXUScFnbvRIAo5TWvE6Z59a-CrelpTFMIcABsMKzenK5dMymoNBCC2Sibrau5RlS6YZe',
 'jb-city-square':'gps-cs-s/ALf8eb79C1fd9LET-8Y9Dw8RhwTr9GaxVAh-oWe2icrTMYm6Ax_obhaKm9HXxnr6jAQ-7scuN8oZEO0KDO_cTDENZ1rFG1TGy97zDjesMNa8yC0WsZZkGUfNbZdfQo63XjVa-wDD9Luv-w',
 'pun-chun-bidor':'gps-cs-s/ALf8eb4-oa_rvsCKl2BnDxDwV60rd-QG5DWQjjHTknE6aX4EMB6qJBLzcIY5APbyr5JLU3FZib4Pvb2Fuq8_82PBa6XoDefn66DQf_We0NVz_ch22mOeLeI4-jVOhoUHVfA1iXDaGBbZwA',
+'fraser-clock-tower':'grass-cs/AL4_8WjFf9b_Sil-fgsfy-_QDo5wVYZGU9gWWVoP_C-nf5Cw6GsVDjZquP3rWydZXu9FaxaZg_xT9jte59Z6auXwjE7Sy6yZQ5Rm9jSXJN0dwIWP2AnH6wODcn4WSH3c-_pdBB4DMu5-',
+'fraser-paddock':'grass-cs/AL4_8WgDxP7sn6wNQZzKGUCJzIPhOwLe4UrYLgwpsL3D_sZyL9HvsepoReK-KfKezxjJIPdFAFKoUT1w-c2pUCZ-UwbXtVw7BGm6KfaDjcpwTnw11wiBOl1ysTqEbhGbCGYh3T7fSAw',
+'fraser-glasshouse':'grass-cs/AL4_8WjQbbSjZvUrgLeMO8SSGFz71Rz0AtEuh_OKSQKD4g_Ynvl2WXN7d9z_KRE328N01L5RpHXG2NQaN8pbktHJuqgQEgbTt4L54sFWTL3ms1BQSlQwIM5gbwS6La9eW0WCxiy5KFAZksTjYCM',
+'fh-smokehouse':'grass-cs/AL4_8WjsEbWuAdpnqpw9jYc4uWyw1UWojb4gkLtUpO7ZedMjKfxiE_nMyReC9zUYn9wJARy9JEg0EjQ8NQWuQmZU6uUrLgXsh-HRbMij5SUQdvgCvYfzNMXmPgGEUsl41rBNb-p2tUIffanll24C',
+'fh-chalks-bell':'grass-cs/AL4_8Wha2BbroudCOboKJDRmzPvCFdKeddPAE_f4TGkxid-jqYrruKi6lYB8AKjydowS81AlKD2spzGwZin6gyULeyxVKNf2dOVRevpDM71Fp3y4EzRyZLSqZQdLV89Fsx8nB1Qj2B-UJtMAY307',
+'kkb-relax':'grass-cs/AL4_8Wht29uGJgPi7yq193XEXr1BYwOKaEvzsEedov8iBwdER8hLCor4nmWorPexzs20GZCpbWL6NcIddQJs7xgtWMM0YYf2UzqEB6QzigbhFLnbJnuWSBuWnT3WdI75mlZvBFPkRSVL-A',
+'kkb-yogi':'grass-cs/AL4_8WgjPie7gPiWBV8tuztP24uZ4YxVOeuG8Qg8-Xl6S5BvO5attSXekVCRqFAM7YUEUmrFXBw9PIweQ-0PRmsnJ7Fg_LufZyAqdBpjrXQpKnTEgP7EJDX9WRw8FG95ioyIw5_qTIya3P56dd8',
+'gopeng-checkout':'grass-cs/AL4_8Wj_AqE4pFQzsWWXWgHvarRRgEazLQ-BlXSLaXuwJChX3S8TRnKkuZULuFS5SfEhQ1eMfR_92qNnkqyVXkQ8zL_DbkZ7UjCdfpefFQJdQY4eAMrwQ2MAeZAJSixZICqOE4vKn8_9Tg',
 'kkb-paragliding':'grass-cs/AL4_8WiRT8JcOtOWZKFcGO_2GKHRU6siouylPlXmieZYAz-0jUvtmo4HjHfISDFTzuqwxhFJJKeLraS_NqfdlP-LF4q5GReanxRbd4jrrPylcinO9kGe886e65wJ_An2vdRM27xfUHcrTw',
 'kkb-noodles':'gps-cs-s/ALf8eb7BKBHy_FJ4x5EP6ue_SEl0dUM87dTRZOfP8fO3aWn1bmbY8bhtStH1aZ0U9thpd49f36uY6Aw-4HaKx1mpSTz-BPBKS8PJktAulKcik7EX2dbByEo33PVPcJseuDy2InjIa8-r-Iz7_YE',
 'kkb-town':'gps-cs-s/ALf8eb6Oxx5fzS180mn_gMVBeUnBcBpM4NnNue-ljY5vkS-vgn5OVkfiUqykEeitm2qFQ3YvbSiFaJOylFg3wRK1e3JkSfA1ineC6ic_NOkfYD2VUA5odBnsY8wGthAdLUM5XAZeYiRzLD3DKoEt',
