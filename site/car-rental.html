@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230a6660'/%3E%3Cpath d='M5 15l4-7 3 5 2-3 5 5z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Car rental comparison, 4–13 Feb 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1e21);--tone:light-dark(#edf5f4,#172b2f);
+--ink:light-dark(#10302e,#e8f2f0);--mute:light-dark(#4b6664,#9db7b4);--line:light-dark(#d7e4e2,#2a4347);
+--act:light-dark(#0a6660,#6fd3c9);--actbg:light-dark(#d6ecea,#1d4744);
+--good:light-dark(#1f7f48,#6cd296);--mid:light-dark(#9a6200,#f0b84a);--bad:light-dark(#bb2c42,#ff8d98);
+--goodbg:light-dark(#e2f3e8,#173a27);--midbg:light-dark(#fbefd6,#3e3013);--badbg:light-dark(#fbe4e7,#45202a)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.42 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--act)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 0}
+.top .row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;max-width:980px;margin:0 auto}
+h1{font:600 22px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0;letter-spacing:.2px}
+.seen{color:var(--mute);font-size:12.5px}
+.back{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:980px;margin:4px auto 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:6px 9px;font-weight:600;font-size:13px;text-decoration:none;color:var(--mute);border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--act);border-bottom-color:var(--act)}
+main{max-width:980px;margin:0 auto;padding:0 16px 48px}
+section{padding-top:22px}
+h2{font-size:15px;font-weight:700;margin:0 0 6px}
+h3{font-size:13.5px;font-weight:700;margin:14px 0 4px}
+p{margin:4px 0}
+.mute{color:var(--mute)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:12.5px;margin:8px 0 0}
+.g,.m,.b{font-weight:700;white-space:nowrap}
+.g{color:var(--good)}.m{color:var(--mid)}.b{color:var(--bad)}
+.g::before{content:"✓ "}.m::before{content:"◐ "}.b::before{content:"✕ "}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hero>div{background:var(--tone);border-radius:10px;padding:12px 14px}
+.hero>div.win{background:var(--goodbg)}
+.hero .who{font-weight:700}
+.hero .num{font:600 34px/1 "Barlow Condensed",Barlow,sans-serif;margin:4px 0 2px}
+.hero .win .num{color:var(--good)}
+.hero small{color:var(--mute);font-size:12.5px;display:block}
+.note{margin-top:8px;color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-size:12.5px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink)}
+tbody th{font-weight:600;color:var(--mute);font-size:13px}
+.h2h th:first-child{width:24%}.h2h td{width:38%}
+td b{font-weight:700}
+.sub{display:block;color:var(--mute);font-size:12.5px}
+.cars td:nth-child(2){width:38%}.cars td:nth-child(3){width:20%}
+.bar{display:flex;align-items:center;gap:8px}
+.bar i{display:block;height:9px;border-radius:5px;background:var(--act);min-width:4px}
+.bar b{white-space:nowrap}
+.chip{display:inline-block;border-radius:20px;padding:1px 8px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip.g{background:var(--goodbg)}.chip.m{background:var(--midbg)}.chip.b{background:var(--badbg)}
+ul{margin:4px 0;padding-left:18px}
+li{margin:2px 0}
+.ask{list-style:none;padding:0}
+.ask label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ask input{margin:3px 0 0;accent-color:var(--act);flex:none;width:16px;height:16px}
+.ask input:checked+span{color:var(--mute);text-decoration:line-through}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.firms th:first-child{width:22%}.firms td:nth-child(2){width:17%}
+.ins th:first-child{width:34%}
+@media(max-width:640px){
+ body{font-size:13.5px}
+ .hero .num{font-size:28px}
+ .two{grid-template-columns:1fr}
+ .h2h th:first-child{width:23%}
+ .cars td:nth-child(3){width:25%}
+ .firms td:nth-child(2){display:none}
+}
+</style>
+</head><body>
+<header class="top">
+<div class="row"><h1>Car rental, 4–13 Feb 2027</h1><span class="seen">prices seen 24 Dec 2026 · S$1 ≈ RM3.20</span><a class="back" href="./">← Trip planner</a></div>
+<nav aria-label="Sections"><a href="#bezza">Bezza</a><a href="#ask">Ask Causeway</a><a href="#cars">Other cars</a><a href="#firms">Other firms</a><a href="#ins">Insurance</a><a href="#road">On the road</a><a href="#pickup">Pickup</a><a href="#open">Open</a></nav>
+</header>
+<main>
+
+<div class="hero" id="verdict">
+<div class="win"><div class="who">Wahdah · Bezza 1.3</div><div class="num">RM1,560</div><small>10 days, zero excess · live quote for these dates</small></div>
+<div><div class="who">Causeway · Bezza (2025)</div><div class="num">RM2,200</div><small>10 days, zero excess · RM140 a day, CNY price not confirmed</small></div>
+</div>
+<p class="note">Two suitcases and two backpacks fit a Bezza's locked boot. The open question is comfort for four adults over 2,000 km, not luggage.</p>
+<div class="legend"><span class="g">better or confirmed</span><span class="m">ask or not confirmed</span><span class="b">problem</span></div>
+
+<section id="bezza">
+<h2>Bezza: Causeway against Wahdah</h2>
+<table class="h2h">
+<thead><tr><th></th><th>Causeway</th><th>Wahdah</th></tr></thead>
+<tbody>
+<tr><th>Car</th><td>Bezza, 2025 model <span class="sub"><span class="m">engine not stated</span></span></td><td>Bezza 1.3, chosen by name <span class="sub"><span class="m">year not shown, may swap for similar</span></span></td></tr>
+<tr><th>Rental, 10 days</th><td>RM1,400 <span class="sub">RM140 a day on the 7-day rate</span></td><td><b class="g">RM1,210</b></td></tr>
+<tr><th>Price for CNY</th><td><span class="m">not confirmed</span> <span class="sub">its site says festive dates cost more</span></td><td><span class="g">quoted for 4–13 Feb</span></td></tr>
+<tr><th>You pay at most, no add-on</th><td><b class="g">RM5,000</b></td><td>RM7,000</td></tr>
+<tr><th>Middle cover</th><td>Gold +RM200: up to RM2,500<span class="sub">Premium +RM400: up to RM1,500</span></td><td>+RM250: up to RM3,500</td></tr>
+<tr><th>Zero excess</th><td>Platinum +RM800 = RM2,200</td><td><b class="g">+RM350 = RM1,560</b></td></tr>
+<tr><th>Zero excess covers</th><td>Exterior, theft, fire, windscreen, interior</td><td>Body, roof, glass, tyres, underbody, keys, theft, towing, loss of use</td></tr>
+<tr><th>Left out</th><td><span class="m">tyres and underbody not mentioned</span><span class="sub">Standard lists no theft, fire or exterior cover</span></td><td>Interior, wrong fuel, unsealed roads except the way to a stay</td></tr>
+<tr><th>Deposit</th><td><span class="m">not stated</span></td><td>RM400, charged <span class="sub">back to a Wahdah wallet 10 days after return, then you ask for the withdrawal</span></td></tr>
+<tr><th>Mileage</th><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><th>Open</th><td>8am–11pm daily</td><td><b class="g">7am–11pm daily</b></td></tr>
+<tr><th>Handover</th><td>Hub on Jalan Tun Abdul Razak <span class="sub"><span class="m">Holiday Inn lobby meeting reported, confirm</span></span></td><td>Free shuttle from JB Sentral to its hub, 1.3 km <span class="sub">reviews: allow up to 30 minutes</span></td></tr>
+<tr><th>Driver age</th><td><span class="m">not stated</span></td><td>23–65 <span class="sub">65 and over: proof of frequent driving or a doctor's letter</span></td></tr>
+<tr><th>Extra driver</th><td><span class="m">not stated</span></td><td>RM20 each for the whole rental</td></tr>
+<tr><th>Late return</th><td><span class="m">not stated</span></td><td>RM60 an hour, no grace period</td></tr>
+<tr><th>Cancel</th><td><span class="m">not stated</span> <span class="sub">RM50 reservation fee, rest at pickup</span></td><td><b class="g">Free until 24 hours before</b> <span class="sub">Pay Later: nothing due until 28 Jan</span></td></tr>
+<tr><th>Google</th><td>4.9 from 1,512</td><td>4.8 from 1,265</td></tr>
+<tr><th>Complaints</th><td>Handover no-shows, one at 6am. Office moved.</td><td>Handover 30–90 minutes late, scratch disputes at return, slow deposit refund. One booking cancelled at 1am.</td></tr>
+</tbody></table>
+<p class="note">Causeway figures are from its rate card and add-ons card. Its totals assume RM140 a day holds over CNY and 8am to 2pm bills as 10 days.</p>
+</section>
+
+<section id="ask">
+<h2>Ask Causeway before deciding</h2>
+<ul class="ask">
+<li><label><input type="checkbox" data-k="q1"><span>Is RM140 a day the price for 4 to 13 Feb, and is 8am to 2pm billed as 9 or 10 days?</span></label></li>
+<li><label><input type="checkbox" data-k="q2"><span>Is the car a 1.3 or a 1.0? Get the 1.3 in writing. The 1.0 is slow on highways.</span></label></li>
+<li><label><input type="checkbox" data-k="q3"><span>How much is the deposit, and how and when does it come back?</span></label></li>
+<li><label><input type="checkbox" data-k="q4"><span>On Standard, what do we pay if the car is stolen or badly damaged?</span></label></li>
+<li><label><input type="checkbox" data-k="q5"><span>Are tyres and underbody covered on Platinum?</span></label></li>
+<li><label><input type="checkbox" data-k="q6"><span>What is the driver age limit, and the fee per extra driver?</span></label></li>
+<li><label><input type="checkbox" data-k="q7"><span>Where exactly is the 8am handover, and who do we call if nobody is there?</span></label></li>
+</ul>
+<h3>Ask Wahdah in writing</h3>
+<ul class="ask">
+<li><label><input type="checkbox" data-k="w1"><span>Does the zero-excess add-on cover damage we cause to other people? Its booking page and its terms disagree.</span></label></li>
+<li><label><input type="checkbox" data-k="w2"><span>Is tax added at payment? None shows on the booking summary.</span></label></li>
+<li><label><input type="checkbox" data-k="w3"><span>If a parent aged 65 or over will drive: what proof is accepted?</span></label></li>
+</ul>
+</section>
+
+<section id="cars">
+<h2>Stepping up from a Bezza, at Wahdah</h2>
+<table class="cars">
+<thead><tr><th>Car</th><th>10 days with zero excess</th><th>Booking</th></tr></thead>
+<tbody>
+<tr><td><b>Bezza 1.3</b><span class="sub">Cheapest. Two airbags, narrow and noisy back seat.</span><span class="sub">RM1,210 + RM350 · RM7,000 excess without</span></td><td><div class="bar"><i style="width:29%"></i><b>RM1,560</b></div></td><td><span class="chip g">instant</span></td></tr>
+<tr><td><b>Vios or City</b><span class="sub">Six airbags, wider back seat, locked boot. Best value step up.</span><span class="sub">RM2,150 + RM600 · RM10,000 excess without</span></td><td><div class="bar"><i style="width:51%"></i><b>RM2,750</b></div></td><td><span class="chip m">request</span></td></tr>
+<tr><td><b>Alza</b><span class="sub">Easiest to get in and out of, rear air blower. Luggage under a cover, not locked.</span><span class="sub">RM2,370 + RM600 · RM10,000 excess without</span></td><td><div class="bar"><i style="width:55%"></i><b>RM2,970</b></div></td><td><span class="chip g">instant</span></td></tr>
+<tr><td><b>Proton X70</b><span class="sub">Strongest on hills, hip-height seats, rear vents.</span><span class="sub">RM2,600 + RM700 · RM12,000 excess without</span></td><td><div class="bar"><i style="width:61%"></i><b>RM3,300</b></div></td><td><span class="chip m">request</span></td></tr>
+<tr><td><b>Nissan Serena</b><span class="sub">Sliding doors, armchair second row. No spare tyre, only a repair kit.</span><span class="sub">RM3,910 + RM700 · RM12,000 excess without</span></td><td><div class="bar"><i style="width:85%"></i><b>RM4,610</b></div></td><td><span class="chip m">request</span></td></tr>
+<tr><td><b>Innova Zenix</b><span class="sub">Newest, best driver aids, full-size spare.</span><span class="sub">RM4,700 + RM700 · RM12,000 excess without</span></td><td><div class="bar"><i style="width:100%"></i><b>RM5,400</b></div></td><td><span class="chip m">request</span></td></tr>
+</tbody></table>
+<p class="note">"Request" means Wahdah approves the booking by hand because supply is short over CNY. Fuel is extra: about RM350–400 in a Bezza, RM470–570 in a Serena. A Bezza 1.0 is RM50 less than the 1.3 and not worth it.</p>
+</section>
+
+<section id="firms">
+<h2>Other JB firms</h2>
+<table class="firms">
+<thead><tr><th>Firm</th><th>Google</th><th>What we found</th></tr></thead>
+<tbody>
+<tr><th>TT Car Rental</th><td>5.0 from 1,956</td><td><span class="g">counter inside JB Sentral, open 24 hours</span>. Alza RM270 a night. Drivers up to 65. Small-car prices not yet checked.</td></tr>
+<tr><th>Drivor</th><td>4.7 from 101</td><td>Alza RM2,340–2,550, Serena RM4,540. Zero excess about RM900 more on an Alza. Meets at Holiday Inn for RM20 each way, no office. Drivers up to 65. Slow deposit refunds.</td></tr>
+<tr><th>Gem</th><td>mostly 5-star</td><td><span class="b">skip</span>: earliest handover in town is 9am, tyres, underbody and single-car accidents are not covered, it keeps 10–50% on a cancellation, and deposits come back months late.</td></tr>
+<tr><th>Avis, Hertz, Hawk, Mayflower, booking sites</th><td></td><td><span class="m">still being checked</span></td></tr>
+</tbody></table>
+</section>
+
+<section id="ins">
+<h2>Add-on or travel insurance?</h2>
+<p>With Wahdah, buy its add-on: RM350 beats any policy for a RM7,000 excess, and it pays directly. With Causeway, Gold plus a travel policy can replace Platinum.</p>
+<table class="ins">
+<thead><tr><th>Excess to cover</th><th>Singapore travel policies that cover it in full</th></tr></thead>
+<tbody>
+<tr><th>RM2,500, about S$780<span class="sub">Causeway Gold</span></th><td>Any with a rental-excess limit of S$1,000 or more: MSIG Premier, Great Eastern Platinum, AIG Elite, Tokio Marine Premier, Income, Sompo, Singlife Plus</td></tr>
+<tr><th>RM5,000, about S$1,560<span class="sub">Causeway Standard</span></th><td>Sompo TravelJoy, Income Deluxe or Preferred, Singlife with Prestige add-on, DirectAsia or HL Assurance add-on</td></tr>
+<tr><th>RM7,000, about S$2,190<span class="sub">Wahdah Bezza, no add-on</span></th><td>Sompo Superior, Income Preferred, Singlife with Prestige add-on, DirectAsia or HL Assurance add-on</td></tr>
+<tr><th>RM10,000–12,000<span class="sub">bigger Wahdah cars, no add-on</span></th><td><span class="b">almost none</span>: only the two S$5,000 add-ons. Buy Wahdah's add-on.</td></tr>
+</tbody></table>
+<div class="two">
+<div><h3>Price check: Sompo, four adults, 10 days</h3>
+<ul><li>S$123 Essential, S$155 Superior, on a promotion to 10 Jan</li><li>S$234 or S$295 with pre-existing-condition cover for two</li></ul></div>
+<div><h3>Covered by nothing</h3>
+<ul><li>Bags left in the car, wrong fuel</li><li>A driver not named on the contract</li><li>A police report filed after 24 hours</li><li>Under travel policies: tyre-only and windscreen-only damage, towing, loss-of-use charges. You pay first and claim later.</li></ul></div>
+</div>
+</section>
+
+<section id="road">
+<h2>On the road</h2>
+<div class="two">
+<div><h3>Fuel</h3><ul><li>Foreigners pay RM3.37 a litre for RON95, not RM1.99</li><li>Pay at the cashier: Singapore cards are blocked at the pump for RON95</li></ul>
+<h3>Tolls</h3><ul><li>About RM145–165 for the route, Touch 'n Go card only, no cash</li><li>Half price on 4 and 5 Feb</li><li>Wahdah sells a card for RM20 with nothing on it. The TnG eWallet takes Singapore numbers.</li></ul>
+<h3>Licence</h3><ul><li>A Singapore licence is enough. Carry the physical card and passport.</li></ul></div>
+<div><h3>Parking apps</h3><ul><li>KL and Perak: TnG eWallet works</li><li>Penang: Penang Smart Parking app only</li><li>JB and Muar: ParkMax@Johor only</li></ul>
+<h3>Fines</h3><ul><li>Capped at RM300, halved if paid within 15 days</li><li>Rental firms pass them on at the maximum plus a fee</li></ul>
+<h3>If something happens</h3><ul><li>Police report within 24 hours, or the cover is void</li><li>No roadside cash deals, no tow truck you did not call</li><li>On PLUS highways call 1800-88-0000: free tow to the next plaza</li></ul></div>
+</div>
+</section>
+
+<section id="pickup">
+<h2>Pickup and return</h2>
+<div class="two">
+<div><h3>Thu 4 Feb</h3><ul><li>First train from Woodlands is 8.30am, and 4 Feb trains were sold out on 21 Dec</li><li>So: bus across by about 6.15am for an 8am pickup, or pick up at 9am</li><li>The RTS Link is not open. Target is February 2027, no date.</li><li>Film all four sides, wheels, roof, inside, fuel gauge and odometer before signing</li><li>Every driver's name on the contract</li></ul></div>
+<div><h3>Sat 13 Feb</h3><ul><li>8am to 2pm counts as a 10th day at Wahdah</li><li>Be at the hub by 1pm. Late is RM60 an hour in a Bezza.</li><li>Refuel first: a short tank is charged at pump price plus 10%</li></ul></div>
+</div>
+</section>
+
+<section id="open">
+<h2>Still open</h2>
+<ul>
+<li><span class="m">Causeway</span>: CNY price, engine, deposit, driver age, full terms</li>
+<li><span class="m">Wahdah</span>: tax at payment, third-party cover, which year of car</li>
+<li><span class="m">Big brands and booking sites</span>: prices for these dates</li>
+<li><span class="m">Bezza comfort</span>: fuel and back-seat figures are estimates from reviews, not measured with four adults</li>
+</ul>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.ask input').forEach(function(c){var k='car-ask-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}})});
+</script>
+</body></html>
